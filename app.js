@@ -8,9 +8,9 @@ const DATI_DEMO = {"Partite":[{"Match_ID":"P0","Data":"2026-04-05","Avversario":
    sito, se la revisione che ha caricato su GitHub è davvero online (mostrata in alto nella pagina).
    ===================================================================== */
 const VERSIONE_APP = {
-  numero: "1.56.0",
+  numero: "1.58.0",
   data: "2026-11-29",
-  note: "Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
+  note: "Mappe dei tiri: le voci della legenda filtrano i tiri con un tocco; i tiri respinti finiscono con una barretta. Formazioni: box plot dei minuti giocati da titolari e subentrati, con media, scostamenti e dettaglio per giocatore. Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
 };
 
 /* =====================================================================
@@ -914,6 +914,7 @@ const SEZIONI_PORTALE = [
   {k: "situazioni", tipo: "partite", modi: ["stagione"], sez: "sez-situazioni-partita", titolo: "Situazioni che si ripetono", desc: "Quello che è tornato in più partite."},
   {k: "thirdpass", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-third-pass", titolo: "Third pass", desc: "Chi fa il passaggio che apre la parte decisiva delle azioni da gol e da tiro."},
   {k: "flusso", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-flusso", titolo: "Centralità di flusso", desc: "Chi è presente nelle azioni da gol e da tiro, e chi le fa partire."},
+  {k: "minuti", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-minuti-box", titolo: "Minuti di titolari e subentrati", desc: "Quanto giocano i titolari e quanto i subentrati: media, minimo e massimo."},
   {k: "casafuori", tipo: "partite", modi: ["stagione"], sez: "sez-casa-fuori", titolo: "Casa e fuori casa", desc: "Come rendiamo in casa e fuori, partita per partita."},
   {k: "campionato", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-campionato", titolo: "Campionato e avversarie", desc: "Classifica del girone, rapporti di forza e come affrontare ogni avversaria."},
   {k: "kpi-all", tipo: "allenamenti", modi: ["stagione"], sez: "sez-kpi-stat-allenamento", titolo: "Numeri degli allenamenti", desc: "Le statistiche delle partitelle."},
@@ -1375,7 +1376,7 @@ const CATEGORIE_DASHBOARD = {
     {k:"giocatori", tit:"Giocatori", breve:"Classifica, tendenze, subentrati.", dom:"Chi rende di più, chi sta crescendo, chi entra e cambia la partita.", ico:"gio",
       sez:["sez-classifica", "sez-tendenze", "sez-subentrati", "sez-coinvolgimento-formazioni"]},
     {k:"formazioni", tit:"Formazioni", breve:"Chi gioca meglio insieme.", dom:"Chi gioca meglio insieme, con quale modulo e chi viene convocato.", ico:"for",
-      sez:["sez-flusso", "sez-formazione-partita", "sez-coinvolgimento-formazioni"]},
+      sez:["sez-flusso", "sez-minuti-box", "sez-formazione-partita", "sez-coinvolgimento-formazioni"]},
     {k:"campionato", tit:"Campionato e avversarie", breve:"Classifica, rapporti di forza, come affrontarle.", dom:"Classifica del girone, quanto è forte ogni squadra e cosa dicono i risultati di ogni avversaria.", ico:"cup", tono:"v",
       sez:["sez-campionato"]},
     {k:"lezioni", tit:"Cosa ci insegnano le partite", dom:"Le situazioni che si ripetono di partita in partita: da qui si capisce cosa allenare.", ico:"lez", tono:"o", largo:true,
@@ -1576,6 +1577,12 @@ function calcolaRiquadri(f, tab){
       if(pg && a.nGol) metti("formazioni", `Il più presente nelle azioni da gol è <b>${esc(pg.nome)}</b>: tocca palla in ${nf0(pg.gol.presenza)} delle ${nf0(a.nGol)} azioni finite in gol.`, 1.5, "bene");
       const av = a.giocatori.filter(x => x.gol.avvia + x.tiro.avvia > 0).sort((x, y) => (y.gol.avvia + y.tiro.avvia) - (x.gol.avvia + x.tiro.avvia))[0];
       if(av) metti("formazioni", `Le azioni pericolose partono più spesso da <b>${esc(av.nome)}</b>: ${nf0(av.gol.avvia + av.tiro.avvia)} su ${nf0(a.nGol + a.nTiri)} (${nf0(av.gol.avvia)} finite in gol).`, 1.4, "bene");
+    });
+    // ---- minuti di titolari e subentrati (1.57.0) ----
+    prova(() => {
+      const a = minutiTitolariSubentrati(f.partite, false);
+      const T = a.titolari.stat, S = a.subentrati.stat;
+      if(T && S && T.n >= 5 && S.n >= 3) metti("formazioni", `I titolari giocano in media <b>${nf0(T.media)}'</b>, i subentrati <b>${nf0(S.media)}'</b>; fra i subentrati si va da ${nf0(S.min)}' a ${nf0(S.max)}'.`, 1.1, "bene");
     });
     // ---- formazioni ----
     prova(() => {
@@ -2394,6 +2401,214 @@ function renderCentralitaFlusso(f){
     <p class="nota-piccola">Le nostre azioni da gol e da tiro partono ${comeTxt}.</p>
     <p class="nota-piccola">La centralità di flusso dice chi «passa» dalle azioni pericolose: un giocatore con tanta presenza ma pochi gol e assist è quello che fa girare l'azione. SevenLab non scrive chi riceve il passaggio, quindi l'azione si ricostruisce dalla timeline andando indietro dal tiro finché la palla resta nostra. I numeri non sono divisi per i minuti giocati: chi gioca di più tende ad averne di più.</p>`;
 }
+
+/* ---- 1.57.0: minuti giocati da titolari e subentrati (box plot, area Formazioni) ----
+   Andrea (29/11/2026): «un box plot … sull'asse delle X i minuti totali massimi di una partita da giocare e
+   sull'asse delle Y Titolari e sostituiti … capire la media dei minuti giocati dai titolari e con il Box plot
+   lo scostamento massimo e minimo rispetto a questo dato e poi la stessa cosa per i subentrati».
+   Una presenza = un giocatore in una partita. Titolare o subentrato e minuti vengono da formazioniSessione
+   (stesse regole di «chi è in campo» e della formazione migliore, cambi a catena compresi), recupero incluso. */
+const minutiBox = {senzaPortieri: false, ultimoF: null};
+
+function statMinuti(valori){
+  const v = valori.slice().sort((a, b) => a - b), n = v.length;
+  if(!n) return null;
+  const q = p => { const i = (n - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return v[lo] + (v[hi] - v[lo]) * (i - lo); };
+  const media = v.reduce((t, x) => t + x, 0) / n;
+  const dev = Math.sqrt(v.reduce((t, x) => t + (x - media) ** 2, 0) / n);
+  return {n, media, mediana: q(0.5), q1: q(0.25), q3: q(0.75), min: v[0], max: v[n - 1], dev};
+}
+
+function minutiTitolariSubentrati(partite, senzaPortieri){
+  const presenze = [], escluse = [], durate = [];
+  (partite || []).forEach(p => {
+    let r;
+    try{ r = formazioniSessione(p, "partita"); }catch(e){ r = {esclusa: "errore nella lettura della timeline"}; }
+    if(!r || r.esclusa || !r.minutiGiocatori){ escluse.push({etichetta: p.Etichetta || "", data: p.Data, motivo: (r && r.esclusa) || "senza timeline"}); return; }
+    const durata = r.durataSec / 60;
+    durate.push(durata);
+    r.minutiGiocatori.forEach(g => {
+      if(!(g.min > 0.05) || nomeOspite(g.nome)) return;
+      const portiere = /portiere/i.test(String(r.ruoli.get(g.nome) || ""));
+      if(senzaPortieri && portiere) return;
+      presenze.push({nome: g.nome, min: Math.min(g.min, durata), titolare: g.titolare, portiere, partita: p.Etichetta || "", data: p.Data, durata});
+    });
+  });
+  const tit = presenze.filter(x => x.titolare), sub = presenze.filter(x => !x.titolare);
+  const estremi = (l, s) => s ? {min: l.find(x => x.min === s.min), max: l.find(x => x.min === s.max)} : {};
+  const sT = statMinuti(tit.map(x => x.min)), sS = statMinuti(sub.map(x => x.min)), sTutti = statMinuti(presenze.map(x => x.min));
+  // per giocatore
+  const perG = new Map();
+  presenze.forEach(x => {
+    if(!perG.has(x.nome)) perG.set(x.nome, {nome: x.nome, portiere: x.portiere, tit: [], sub: []});
+    perG.get(x.nome)[x.titolare ? "tit" : "sub"].push(x.min);
+  });
+  return {
+    presenze, escluse, partite: durate.length,
+    durataMedia: durate.length ? durate.reduce((t, x) => t + x, 0) / durate.length : null,
+    durataMax: durate.length ? Math.max(...durate) : null,
+    titolari: {stat: sT, ...estremi(tit, sT)}, subentrati: {stat: sS, ...estremi(sub, sS)}, tutti: sTutti,
+    giocatori: [...perG.values()]
+  };
+}
+
+function htmlBoxMinuti(a){
+  const max = Math.max(10, Math.ceil(Math.max(a.durataMax || 0, ...a.presenze.map(x => x.min)) / 5) * 5);
+  const x = v => Math.max(0, Math.min(100, v / max * 100)).toFixed(2);
+  const m = v => `${nf0(v)}'`;
+  // spostamento verticale stabile per ogni pallino (stesso disegno a ogni apertura)
+  const scosta = s => { let h = 7; for(const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return 28 + (h % 1000) / 1000 * 44; };
+  const pista = (cls, gruppo, lista) => {
+    const s = gruppo.stat;
+    if(!s) return `<div class="bx-pista ${cls}"><span class="bx-vuoto">Nessuna presenza</span></div>`;
+    const punti = lista.map(p => `<span class="bx-punto" style="left:${x(p.min)}%;top:${scosta(p.nome + p.partita).toFixed(1)}%" title="${esc(p.nome)} · ${esc(p.partita)} · ${m(p.min)}"></span>`).join("");
+    const etMin = s.max - s.min < max * 0.18 ? "" : `<span class="bx-est bx-est-min" style="left:${x(s.min)}%">min ${m(s.min)}</span><span class="bx-est bx-est-max" style="left:${x(s.max)}%">max ${m(s.max)}</span>`;
+    return `<div class="bx-pista ${cls}">
+      ${punti}
+      <span class="bx-baffo" style="left:${x(s.min)}%;width:${(x(s.max) - x(s.min)).toFixed(2)}%"></span>
+      <span class="bx-tacca" style="left:${x(s.min)}%"></span><span class="bx-tacca" style="left:${x(s.max)}%"></span>
+      <span class="bx-scatola" style="left:${x(s.q1)}%;width:${Math.max(0.6, x(s.q3) - x(s.q1)).toFixed(2)}%"></span>
+      <span class="bx-mediana" style="left:${x(s.mediana)}%" title="Mediana ${m(s.mediana)}"></span>
+      <span class="bx-media" style="left:${x(s.media)}%" title="Media ${m(s.media)}"></span>
+      <span class="bx-media-eti" style="left:${x(s.media)}%">media ${m(s.media)}</span>
+      ${etMin}
+    </div>`;
+  };
+  const tick = []; for(let t = 0; t <= max; t += 10) tick.push(`<span style="left:${x(t)}%">${t}'</span>`);
+  const tit = a.presenze.filter(p => p.titolare), sub = a.presenze.filter(p => !p.titolare);
+  const linee = [];
+  if(a.tutti) linee.push(`<span class="bx-linea bx-linea-tutti" style="left:${x(a.tutti.media)}%"><i>media di tutti ${m(a.tutti.media)}</i></span>`);
+  if(a.durataMedia) linee.push(`<span class="bx-linea bx-linea-intera" style="left:${x(a.durataMedia)}%"><i>partita intera ${m(a.durataMedia)}</i></span>`);
+  return `<div class="bx" style="--bx-tacche:${max / 10}" role="img" aria-label="Box plot dei minuti giocati: titolari media ${a.titolari.stat ? m(a.titolari.stat.media) : "—"}, subentrati media ${a.subentrati.stat ? m(a.subentrati.stat.media) : "—"}">
+    <div class="bx-eti bx-eti-vuota"></div><div class="bx-testa">${linee.join("")}</div>
+    <div class="bx-eti bx-tit"><b>Titolari</b><small>${nf0(tit.length)} presenze</small></div>${pista("bx-tit", a.titolari, tit)}
+    <div class="bx-eti bx-sub"><b>Subentrati</b><small>${nf0(sub.length)} presenze</small></div>${pista("bx-sub", a.subentrati, sub)}
+    <div class="bx-eti bx-eti-vuota"></div><div class="bx-asse">${tick.join("")}</div>
+  </div>
+  <div class="bx-legenda"><span><i class="bx-l-scatola"></i>metà delle presenze</span><span><i class="bx-l-mediana"></i>mediana</span><span><i class="bx-l-media"></i>media</span><span><i class="bx-l-baffo"></i>dal minimo al massimo</span><span><i class="bx-l-punto"></i>una presenza</span></div>`;
+}
+
+function htmlSchedaMinuti(titolo, cls, g, tutti){
+  const s = g.stat;
+  if(!s) return `<div class="card bx-card ${cls}"><h3>${titolo}</h3><p class="tenue">Nessuna presenza nel periodo.</p></div>`;
+  const m = v => `${nf0(v)}'`;
+  const sc = d => `${Math.round(d) < 0 ? "−" : "+"}${m(Math.abs(d))}`;
+  const diff = tutti ? s.media - tutti.media : null;
+  const chi = p => p ? `<small>${esc(p.nome)} · ${esc(dataCorta(p.data))}</small>` : "";
+  return `<div class="card bx-card ${cls}">
+    <h3>${titolo}</h3>
+    <div class="bx-grande"><b>${m(s.media)}</b><span>di media su ${nf0(s.n)} presenze${diff !== null ? ` · <em>${sc(diff)}</em> rispetto alla media di tutti` : ""}</span></div>
+    <dl class="bx-dati">
+      <div><dt>Metà delle presenze</dt><dd>fra ${m(s.q1)} e ${m(s.q3)}</dd></div>
+      <div><dt>Mediana</dt><dd>${m(s.mediana)}</dd></div>
+      <div><dt>Minimo</dt><dd>${m(s.min)} <span class="bx-scarto">${sc(s.min - s.media)} dalla media</span>${chi(g.min)}</dd></div>
+      <div><dt>Massimo</dt><dd>${m(s.max)} <span class="bx-scarto">${sc(s.max - s.media)} dalla media</span>${chi(g.max)}</dd></div>
+      <div><dt>Scostamento tipico</dt><dd>± ${m(s.dev)}</dd></div>
+    </dl>
+  </div>`;
+}
+
+function renderMinutiTitolari(f){
+  const cont = document.getElementById("contenuto-minuti-box");
+  if(!cont) return;
+  minutiBox.ultimoF = f;
+  const a = minutiTitolariSubentrati(f.partite, minutiBox.senzaPortieri);
+  const scelta = `<div class="bx-scelta" role="group" aria-label="Portieri">
+      <button type="button" data-bx-portieri="0" class="${!minutiBox.senzaPortieri ? "attivo" : ""}" aria-pressed="${!minutiBox.senzaPortieri}">Tutti</button>
+      <button type="button" data-bx-portieri="1" class="${minutiBox.senzaPortieri ? "attivo" : ""}" aria-pressed="${minutiBox.senzaPortieri}">Senza portieri</button>
+    </div>`;
+  if(!a.presenze.length){
+    cont.innerHTML = (a.partite ? scelta : "") + `<div class="vuoto">Serve la timeline con i cambi: ${a.escluse.length ? "nessuna partita del periodo si può ricostruire" : "nessuna partita nel periodo"}.</div>`;
+    return;
+  }
+  const T = a.titolari.stat, S = a.subentrati.stat, m = v => `${nf0(v)}'`;
+  const frase = T && S
+    ? `I titolari giocano in media <b>${m(T.media)}</b>, i subentrati <b>${m(S.media)}</b>: <b>${m(T.media - S.media)}</b> di differenza. La media di tutte le presenze è ${m(a.tutti.media)}, su partite che durano in media ${m(a.durataMedia)} recupero compreso.`
+    : T ? `I titolari giocano in media <b>${m(T.media)}</b>; nel periodo non ci sono subentrati.` : `Nel periodo ci sono solo subentrati: media <b>${m(S.media)}</b>.`;
+  const righe = a.giocatori.slice().sort((p, q) => (q.tit.length + q.sub.length) - (p.tit.length + p.sub.length) || p.nome.localeCompare(q.nome, "it"));
+  const media = l => l.length ? l.reduce((t, v) => t + v, 0) / l.length : null;
+  const cella = l => l.length ? `${m(media(l))}<small>${nf0(l.length)} ${l.length === 1 ? "partita" : "partite"}</small>` : "—";
+  cont.innerHTML = `${scelta}
+    <p class="bx-frase">${frase}</p>
+    <div class="card bx-wrap">${htmlBoxMinuti(a)}</div>
+    <div class="griglia g-2 bx-schede">${htmlSchedaMinuti("Titolari", "bx-tit", a.titolari, a.tutti)}${htmlSchedaMinuti("Subentrati", "bx-sub", a.subentrati, a.tutti)}</div>
+    <div class="tabella-scroll" style="margin-top:14px"><table class="bx-tab"><caption class="solo-sr">Minuti medi per giocatore, da titolare e da subentrato</caption>
+      <thead><tr><th scope="col">Giocatore</th><th scope="col">Titolare</th><th scope="col">Subentrato</th><th scope="col">Media</th></tr></thead>
+      <tbody>${righe.map(g => `<tr><td>${esc(g.nome)}${g.portiere ? ' <span class="tenue">(portiere)</span>' : ""}</td><td>${cella(g.tit)}</td><td>${cella(g.sub)}</td><td>${m(media(g.tit.concat(g.sub)))}</td></tr>`).join("")}</tbody></table></div>
+    ${a.escluse.length ? `<p class="nota-piccola">Non contate (la formazione non si ricostruisce): ${a.escluse.map(e => `${esc(e.etichetta)} — ${esc(e.motivo)}`).join("; ")}.</p>` : ""}
+    <p class="nota-piccola">Ogni pallino è un giocatore in una partita. La scatola contiene la metà centrale delle presenze, la riga dentro è la mediana, il rombo la media; i baffi vanno dalla presenza più corta alla più lunga. Titolare è chi è in campo al calcio d'inizio; subentrato chi entra con un «Cambio entra». I minuti si contano dai cambi della timeline, recupero compreso, quindi un titolare che gioca tutta la partita ha i minuti della partita intera.</p>`;
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-bx-portieri]");
+  if(!b) return;
+  minutiBox.senzaPortieri = b.dataset.bxPortieri === "1";
+  if(minutiBox.ultimoF) renderMinutiTitolari(minutiBox.ultimoF);
+});
+
+/* ---- 1.58.0: filtro delle mappe dei tiri dalla legenda ----
+   Andrea (29/11/2026): «la possibilità di filtrare le posizioni dei tiri selezionando una tipologia di tiro subito o
+   fatto … il grafico è troppo affollato … i dati che vorrei filtrare con un click» (gol, tiro senza gol, in porta,
+   respinto in campo, fuori). Ogni voce della legenda è un pulsante: toccandone una si vedono solo quei tiri, se ne
+   possono accendere più insieme, toccandola di nuovo si spegne; senza voci accese si vede tutto. */
+const FILTRI_TIRI = {
+  nostri: [
+    {k: "gol", eti: "gol", ic: "pal", ok: t => t.esito === "gol"},
+    {k: "senzagol", eti: "tiro senza gol", ic: "f", ok: t => t.esito !== "gol"},
+    {k: "porta", eti: "in porta", ic: "l-porta", ok: t => t.esito === "porta"},
+    {k: "respinto", eti: "respinto in campo", ic: "l-resp", ok: t => t.esito === "respinto"},
+    {k: "fuori", eti: "fuori", ic: "l-fuori", ok: t => t.esito === "fuori"}
+  ],
+  subiti: [
+    {k: "gol", eti: "gol subito", ic: "pal", ok: t => t.esito === "gol"},
+    {k: "parata", eti: "parata", ic: "p", ok: t => t.esito === "parata"},
+    {k: "senzaparata", eti: "tiro senza parata", ic: "f", ok: t => t.esito !== "gol" && t.esito !== "parata"},
+    // solo se il file scrive dove finiscono i tiri subiti
+    {k: "respinto", eti: "respinto in campo", ic: "l-resp", ok: t => t.esito === "respinto", seCi: true},
+    {k: "fuori", eti: "fuori", ic: "l-fuori", ok: t => t.esito === "fuori", seCi: true}
+  ]
+};
+const filtroTiri = {nostri: new Set(), subiti: new Set()};
+let mappeTiriUltime = null;
+
+function tiriFiltrati(lato, lista){
+  const s = filtroTiri[lato];
+  if(!s.size) return lista || [];
+  const voci = FILTRI_TIRI[lato].filter(v => s.has(v.k));
+  return (lista || []).filter(t => voci.some(v => v.ok(t)));
+}
+function htmlLegendaTiri(lato, lista){
+  const voci = FILTRI_TIRI[lato].filter(v => !v.seCi || (lista || []).some(v.ok));
+  // le voci che non ci sono più nei dati non restano accese
+  [...filtroTiri[lato]].forEach(k => { if(!voci.some(v => v.k === k)) filtroTiri[lato].delete(k); });
+  const attivo = filtroTiri[lato].size > 0;
+  return `<div class="tiri-legenda tiri-filtri${attivo ? " filtrato" : ""}" role="group" aria-label="Filtra i tiri" data-tiri-legenda="${lato}">
+    ${voci.map(v => { const n = (lista || []).filter(v.ok).length, on = filtroTiri[lato].has(v.k);
+      return `<button type="button" class="tiri-leg tiri-filtro${on ? " acceso" : ""}" data-tiri-lato="${lato}" data-tiri-k="${v.k}" aria-pressed="${on}"${n ? "" : " disabled"}><i class="${v.ic}"></i>${esc(v.eti)} <span class="n">${nf0(n)}</span></button>`; }).join("")}
+    <span class="tiri-leg"><i class="a"></i>8 e 16 m</span>
+    ${attivo ? `<button type="button" class="tiri-tutti" data-tiri-lato="${lato}" data-tiri-k="">Mostra tutti</button>` : ""}
+  </div>`;
+}
+function ridisegnaMappeTiri(){
+  const m = mappeTiriUltime;
+  if(!m) return;
+  [["nostri", m.tiri, "#tiri-mappa-nostri", m.optsNostri], ["subiti", m.subiti, "#tiri-mappa-subiti", m.optsSubiti]].forEach(([lato, lista, id, opts]) => {
+    const canvas = document.querySelector(id);
+    if(canvas) disegnaCampoTiriMeta(canvas, tiriFiltrati(lato, lista), opts);
+    const leg = document.querySelector(`[data-tiri-legenda="${lato}"]`);
+    if(leg) leg.outerHTML = htmlLegendaTiri(lato, lista);
+    const conta = document.querySelector(`[data-tiri-conta="${lato}"]`);
+    if(conta){ const n = (lista || []).length, k = tiriFiltrati(lato, lista).length; conta.textContent = k === n ? `${nf0(n)} tiri` : `${nf0(k)} tiri su ${nf0(n)}`; }
+  });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-tiri-lato]");
+  if(!b || b.disabled) return;
+  const s = filtroTiri[b.dataset.tiriLato], k = b.dataset.tiriK;
+  if(!s) return;
+  if(!k) s.clear(); else if(s.has(k)) s.delete(k); else s.add(k);
+  ridisegnaMappeTiri();
+});
 
 /* ---- sincronizzazione ---- */
 const statoCloud = {inCorso: false, ultima: null, errore: null, ancora: false};
@@ -5087,6 +5302,7 @@ function formazioniSessione(sessione, tipo){
   // un'azione di gioco del giocatore (non un cambio, non un cambio squadra, non la riga «Gol subito» del portiere)
   const azione = e => !!e.cl && !rigaCambio(e) && !cambioSquadra(e) && !rigaGolSubito(e.raw);
   let azioniFuori = 0; const chiFuori = new Set();
+  const titolari = new Map(); // 1.57.0: in campo al calcio d'inizio
   const tempiCambi = [...new Set(eventi.filter(rigaCambio).map(e => e.secondoAssoluto))].sort((a, b) => a - b);
   nomi.forEach(nome => {
     const sue = eventi.filter(e => nomeDi(e) === nome);
@@ -5100,6 +5316,7 @@ function formazioniSessione(sessione, tipo){
     const esceSpurio = cambi.length >= 2 && !cambi[0].entra && cambi[1].entra && cambi[1].t - cambi[0].t <= 2
       && !sue.some(e => azione(e) && e.secondoAssoluto < cambi[0].t - 2);
     let dentro = (!(cambi.length && cambi[0].entra) && !esceSpurio) || giocavaGia, da = inizio;
+    titolari.set(nome, dentro);
     const iv = [];
     cambi.forEach(c => {
       if(c.entra && !dentro){ dentro = true; da = Math.max(inizio, c.t); }
@@ -5168,7 +5385,8 @@ function formazioniSessione(sessione, tipo){
     const f = formazioneAl(g.t - 0.5);
     return {t: g.t, subisce: g.subisce, segna: altro(g.subisce), inCampoSubisce: f[g.subisce], inCampoSegna: f[altro(g.subisce)]};
   });
-  return {durataSec: fine - inizio, lati, tratti, gol: golInCampo, golTutti, ruoli, senzaSquadra, avvisi, ruoloSvolto: ruoliSvolti.size > 0};
+  const minutiGiocatori = [...intervalli].map(([nome, iv]) => ({nome, titolare: !!titolari.get(nome), min: iv.reduce((t, [a, b]) => t + (b - a), 0) / 60}));
+  return {durataSec: fine - inizio, lati, tratti, gol: golInCampo, golTutti, ruoli, senzaSquadra, avvisi, ruoloSvolto: ruoliSvolti.size > 0, minutiGiocatori};
 }
 
 /** Confronto con/senza su più sessioni dello stesso tipo, per giocatore e per coppia. */
@@ -9200,9 +9418,12 @@ function estraiTiriRespinteDaSessione(s){
         const ax = num(r["Arrivo X m"]), ay = num(r["Arrivo Y m"]);
         tiri.push({x: py, y: px, esito, giocatore, secondo, arrivo: (ax !== null && ay !== null) ? {x: ay, y: ax} : null});
       } else if(/subit|parat/.test(ev)){
-        const esito = /gol/.test(ev) ? "gol" : /parat/.test(ev) ? "parata" : "tiro";
+        const es = String(r["Esito"] || "").trim().toLowerCase();
+        // 1.58.0: «in porta» senza gol è una parata; respinto e fuori come per i nostri tiri
+        const esito = /gol/.test(ev) ? "gol" : /parat/.test(ev) ? "parata" : /porta/.test(es) ? "parata" : /fuori/.test(es) ? "fuori" : /respint/.test(es) ? "respinto" : "tiro";
         const qx = num(r["Porta X m"]), qy = num(r["Porta Y m"]);
-        subiti.push({x: py, y: px, esito, giocatore, secondo,
+        const sax = num(r["Arrivo X m"]), say = num(r["Arrivo Y m"]);
+        subiti.push({x: py, y: px, esito, giocatore, secondo, arrivo: (sax !== null && say !== null) ? {x: say, y: sax} : null,
           porta: (esito === "gol" && qx !== null && qy !== null) ? {x01: Math.min(1, Math.max(0, qx / PORTA_LARGHEZZA_M)), y01: Math.min(1, Math.max(0, qy / PORTA_ALTEZZA_M))} : null});
       }
     });
@@ -9360,6 +9581,15 @@ function disegnaCampoTiri(canvas, tiri, opts){
     else if(t.esito === "fuori") ctx.setLineDash([w * 0.002, w * 0.006]);
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     ctx.setLineDash([]);
+    if(t.esito === "respinto"){
+      // 1.58.0 (Andrea): il tiro respinto finisce con una barretta perpendicolare alla direzione del tiro
+      const dx = x2 - x1, dy = y2 - y1, lun = Math.hypot(dx, dy) || 1, mezza = Math.max(4, r * 0.8);
+      const ux = -dy / lun * mezza, uy = dx / lun * mezza;
+      ctx.strokeStyle = hexRgba(opts.colore, 0.95); ctx.lineWidth = Math.max(2, w * 0.0048);
+      ctx.beginPath(); ctx.moveTo(x2 - ux, y2 - uy); ctx.lineTo(x2 + ux, y2 + uy); ctx.stroke();
+      ctx.restore();
+      return;
+    }
     ctx.beginPath(); ctx.arc(x2, y2, Math.max(2, r * 0.32), 0, Math.PI * 2);
     ctx.fillStyle = hexRgba(t.esito === "fuori" ? (opts.coloreFuori || opts.colore) : opts.colore, 0.95); ctx.fill();
     ctx.restore();
@@ -9473,15 +9703,15 @@ function renderTiriCampo(f){
     <div class="griglia g-2 g-campi" style="margin-top:16px">
       <div class="card">
         <div class="grafico-titolo">Da dove tiriamo</div>
-        <div class="grafico-sub">${a.nostri.n ? `${nf0(a.nostri.n)} tiri, dal punto in cui partono; la linea arriva dove è finito il tiro. La porta che attacchiamo è a destra; qui si vede solo la metà campo avversaria.` : "Nessun nostro tiro con posizione."}</div>
+        <div class="grafico-sub">${a.nostri.n ? `<span data-tiri-conta="nostri">${nf0(a.nostri.n)} tiri</span>, dal punto in cui partono; la linea arriva dove è finito il tiro. La porta che attacchiamo è a destra; qui si vede solo la metà campo avversaria. Tocca le voci sotto il campo per vedere solo alcuni tiri.` : "Nessun nostro tiro con posizione."}</div>
         <div class="grafico-wrap-meta"><canvas id="tiri-mappa-nostri" width="640" height="768"></canvas></div>
-        <div class="tiri-legenda">${LEGENDA_TIRI_NOSTRI}</div>
+        ${htmlLegendaTiri("nostri", a.tiri)}
       </div>
       <div class="card">
         <div class="grafico-titolo">Da dove ci tirano</div>
-        <div class="grafico-sub">${a.loro.n ? `${nf0(a.loro.n)} tiri verso la nostra porta, che è a sinistra. Qui si vede solo la nostra metà campo.` : "Nessun tiro subito con posizione."}</div>
+        <div class="grafico-sub">${a.loro.n ? `<span data-tiri-conta="subiti">${nf0(a.loro.n)} tiri</span> verso la nostra porta, che è a sinistra. Qui si vede solo la nostra metà campo. Tocca le voci sotto il campo per vedere solo alcuni tiri.` : "Nessun tiro subito con posizione."}</div>
         <div class="grafico-wrap-meta"><canvas id="tiri-mappa-subiti" width="640" height="768"></canvas></div>
-        <div class="tiri-legenda">${LEGENDA_TIRI_SUBITI}</div>
+        ${htmlLegendaTiri("subiti", a.subiti)}
       </div>
       <div class="card">
         <div class="grafico-titolo">Heatmap dei nostri tiri</div>
@@ -9532,11 +9762,14 @@ function renderTiriCampo(f){
     </div>` : ""}
     ${note.length ? `<p class="nota-piccola" style="margin-top:12px">${note.join(" ")}</p>` : ""}
     <p class="nota-piccola"><strong>xG (expected goals)</strong>: per ogni tiro, la probabilità che diventi gol vista solo da dove parte (distanza e angolo verso la porta da 6 metri). La somma dice quanti gol ci si poteva aspettare. È una stima di partenza: non sa se il tiro è di testa, su rigore o con un difensore davanti, e si ritara sui tiri della squadra quando saranno qualche centinaio.</p>
-    <p class="nota-piccola">Nostri tiri: il pallone è un gol, il pallino vuoto un tiro senza gol con la linea fino a dove è finito (piena se è andato in porta, tratteggiata se è stato respinto in campo, a puntini se è finito fuori). Tiri subiti: pallone per il gol, pallino pieno per la parata, vuoto per il tiro senza parata. Gli archi tratteggiati sono a 8 e 16 metri dal centro della porta. I nostri gol arrivano dalla sezione «DETTAGLIO GOL GAME», gli altri tiri da «TIRI SUL CAMPO GAME».</p>`;
+    <p class="nota-piccola">Nostri tiri: il pallone è un gol, il pallino vuoto un tiro senza gol con la linea fino a dove è finito (piena se è andato in porta, tratteggiata e chiusa da una barretta se è stato respinto in campo, a puntini se è finito fuori). Tiri subiti: pallone per il gol, pallino pieno per la parata, vuoto per il tiro senza parata; se il file scrive dove sono finiti, la linea segue le stesse regole. Le voci sotto ogni campo sono filtri: toccandone una si vedono solo quei tiri (anche più di una insieme), «Mostra tutti» toglie il filtro. Gli archi tratteggiati sono a 8 e 16 metri dal centro della porta. I nostri gol arrivano dalla sezione «DETTAGLIO GOL GAME», gli altri tiri da «TIRI SUL CAMPO GAME».</p>`;
   const o = optsCampoSchermo();
-  disegnaCampoTiriMeta($("#tiri-mappa-nostri"), a.tiri, Object.assign({}, o, {colore: colore("c1"), coloreFuori: colore("c2"), porta: "destra"}));
+  mappeTiriUltime = {tiri: a.tiri, subiti: a.subiti,
+    optsNostri: Object.assign({}, o, {colore: colore("c1"), coloreFuori: colore("c2"), porta: "destra"}),
+    optsSubiti: Object.assign({}, o, {colore: colore("c2"), coloreGol: colore("danger"), porta: "sinistra"})};
+  disegnaCampoTiriMeta($("#tiri-mappa-nostri"), tiriFiltrati("nostri", a.tiri), mappeTiriUltime.optsNostri);
   if($("#tiri-porta-subiti")) disegnaPortaCalcio($("#tiri-porta-subiti"), a.subiti.filter(t => t.porta).map(t => t.porta), opzioniPortaSubiti(false));
-  disegnaCampoTiriMeta($("#tiri-mappa-subiti"), a.subiti, Object.assign({}, o, {colore: colore("c2"), coloreGol: colore("danger"), porta: "sinistra"}));
+  disegnaCampoTiriMeta($("#tiri-mappa-subiti"), tiriFiltrati("subiti", a.subiti), mappeTiriUltime.optsSubiti);
   disegnaCampoHeatmap($("#tiri-heat-nostri"), a.tiri, o);
   disegnaCampoHeatmap($("#tiri-heat-subiti"), a.subiti, o);
 }
@@ -9627,7 +9860,7 @@ function cellaCampoReportMappe(griglia, titolo, disegna){
   wrap.appendChild(cv); cella.appendChild(wrap); griglia.appendChild(cella); disegna(cv);
   return cella;
 }
-const LEGENDA_TIRI_REPORT = "Nostri tiri: pallone = gol · ○ tiro senza gol, con la linea fino all'arrivo (piena in porta, tratteggiata respinto, a puntini fuori). Tiri subiti: pallone = gol · ● parata · ○ tiro. Archi a 8 e 16 m.";
+const LEGENDA_TIRI_REPORT = "Nostri tiri: pallone = gol · ○ tiro senza gol, con la linea fino all'arrivo (piena in porta, tratteggiata con una barretta in fondo respinto, a puntini fuori). Tiri subiti: pallone = gol · ● parata · ○ tiro. Archi a 8 e 16 m.";
 
 /** Report: mappe dei tiri fatti e subiti. `essenziale`: solo i campi e la legenda (Report Partita). */
 function tiriReport(pagina, sessioni, essenziale){
@@ -9831,6 +10064,7 @@ function render(){
   sicuro("renderQualita", () => renderQualita());
   sicuro("renderThirdPass", () => renderThirdPass(f));
   sicuro("renderCentralitaFlusso", () => renderCentralitaFlusso(f));
+  sicuro("renderMinutiTitolari", () => renderMinutiTitolari(f));
   sicuro("renderCasaFuori", () => renderCasaFuori(f));
   sicuro("renderCampionato", () => renderCampionato(f));
   sicuro("renderRiquadri", () => renderRiquadri(f)); // 1.53.0: Riepilogo e aree (dopo le sezioni: usa le loro tabelle)

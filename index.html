@@ -989,6 +989,90 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
 .az-val .tenue{font-weight:600}
 @media (max-width:640px){ .az-lista li{grid-template-columns:22px minmax(0, 1.4fr) minmax(0, 0.8fr) 4.6em} }
 
+/* ---------- minuti di titolari e subentrati: box plot (1.57.0) ---------- */
+.bx-tit{--bx-col:var(--c1)} .bx-sub{--bx-col:var(--c2)}
+.bx-scelta{display:inline-flex; gap:4px; padding:3px; border:1px solid var(--border); border-radius:99px; background:var(--surface-alt); margin-bottom:10px}
+.bx-scelta button{font:inherit; font-size:13px; font-weight:700; border:0; background:transparent; color:var(--muted); padding:6px 14px; border-radius:99px; cursor:pointer}
+.bx-scelta button.attivo{background:var(--primary); color:#fff}
+.bx-scelta button:focus-visible{outline:2px solid var(--primary); outline-offset:2px}
+.bx-frase{margin:0 0 12px; max-width:72ch; line-height:1.5}
+.bx-wrap{padding:16px 18px 12px}
+.bx{display:grid; grid-template-columns:96px minmax(0,1fr); grid-template-rows:40px 108px 108px 26px; column-gap:12px}
+.bx-eti{display:flex; flex-direction:column; justify-content:center; gap:2px; font-size:14px; line-height:1.2}
+.bx-eti b{color:var(--bx-col, var(--text)); font-size:15px}
+.bx-eti small{color:var(--muted); font-size:12px}
+.bx-testa{position:relative; z-index:6; pointer-events:none}
+.bx-linea{position:absolute; top:0; height:calc(100% + 216px); border-left:1.5px dashed var(--faint)}
+.bx-linea i{position:absolute; top:0; font-style:normal; font-size:11.5px; font-weight:700; color:var(--muted); white-space:nowrap; background:var(--surface); padding:1px 5px; border-radius:6px}
+.bx-linea-tutti i{transform:translateX(-50%)}
+.bx-linea-intera{border-left-style:solid; border-left-color:var(--border)}
+.bx-linea-intera i{right:0; top:19px; transform:translateX(0); left:auto; margin-right:-1px}
+.bx-pista{position:relative; border-top:1px solid var(--grid); background:repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--bx-tacche, 6) - 1px), var(--grid) calc(100% / var(--bx-tacche, 6) - 1px), var(--grid) calc(100% / var(--bx-tacche, 6)))}
+.bx-pista.bx-sub{border-bottom:1px solid var(--grid)}
+.bx-pista > span{position:absolute}
+.bx-vuoto{left:0; top:50%; transform:translateY(-50%); color:var(--muted); font-size:13px}
+.bx-punto{width:8px; height:8px; border-radius:50%; background:var(--bx-col); opacity:.45; transform:translate(-50%,-50%); z-index:1}
+.bx-baffo{top:50%; height:2px; background:var(--bx-col); transform:translateY(-50%); z-index:2}
+.bx-tacca{top:50%; height:24px; width:2px; background:var(--bx-col); transform:translate(-1px,-50%); z-index:2}
+.bx-scatola{top:50%; height:46px; transform:translateY(-50%); background:color-mix(in srgb, var(--bx-col) 18%, transparent); border:2px solid var(--bx-col); border-radius:7px; z-index:3; box-sizing:border-box}
+.bx-mediana{top:50%; height:46px; width:3px; background:var(--bx-col); transform:translate(-1.5px,-50%); z-index:4}
+.bx-media{top:50%; width:13px; height:13px; background:var(--text); border:2px solid var(--surface); transform:translate(-50%,-50%) rotate(45deg); z-index:5; box-sizing:border-box}
+.bx-media-eti{top:5px; transform:translateX(-50%); font-size:12.5px; font-weight:800; color:var(--text); white-space:nowrap; z-index:5; background:var(--surface); padding:0 4px; border-radius:5px}
+.bx-est{bottom:4px; font-size:11.5px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+.bx-est-max{transform:translateX(-100%)}
+.bx-asse{position:relative}
+.bx-asse span{position:absolute; top:5px; transform:translateX(-50%); font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums}
+.bx-legenda{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font-size:12.5px; color:var(--muted)}
+.bx-legenda span{display:inline-flex; align-items:center; gap:6px}
+.bx-legenda i{display:inline-block}
+.bx-l-scatola{width:18px; height:11px; border:2px solid var(--muted); border-radius:3px; background:color-mix(in srgb, var(--muted) 18%, transparent)}
+.bx-l-mediana{width:3px; height:13px; background:var(--muted)}
+.bx-l-media{width:10px; height:10px; background:var(--text); transform:rotate(45deg)}
+.bx-l-baffo{width:20px; height:2px; background:var(--muted); position:relative}
+.bx-l-punto{width:8px; height:8px; border-radius:50%; background:var(--muted); opacity:.5}
+.bx-schede{margin-top:14px}
+.bx-card{border-top:3px solid var(--bx-col)}
+.bx-card h3{margin:0 0 6px; color:var(--bx-col); font-size:16px}
+.bx-grande{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.bx-grande b{font-size:34px; line-height:1; color:var(--text); font-variant-numeric:tabular-nums}
+.bx-grande span{color:var(--muted); font-size:13px}
+.bx-grande em{font-style:normal; font-weight:800; color:var(--text)}
+.bx-dati{display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px 18px; margin:0}
+.bx-dati div{min-width:0}
+.bx-dati dt{font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); font-weight:700}
+.bx-dati dd{margin:2px 0 0; font-weight:800; font-variant-numeric:tabular-nums}
+.bx-dati dd small{display:block; font-weight:600; color:var(--muted); font-size:12px; line-height:1.3}
+.bx-tab td small{display:block; color:var(--muted); font-weight:600; font-size:11.5px}
+.bx-scarto{font-weight:600; color:var(--muted); font-size:12.5px}
+@media (max-width:640px){
+  .bx-wrap{padding:12px 12px 10px}
+  .bx{grid-template-columns:70px minmax(0,1fr); column-gap:8px; grid-template-rows:40px 100px 100px 24px}
+  .bx-linea{height:calc(100% + 200px)}
+  .bx-eti b{font-size:14px}
+  .bx-grande b{font-size:28px}
+  .bx-dati{grid-template-columns:1fr 1fr}
+}
+
+/* ---------- filtro delle mappe dei tiri, barretta dei respinti (1.58.0) ---------- */
+.tiri-filtri{gap:6px 6px; align-items:center}
+.tiri-filtro{font:inherit; font-size:12.5px; color:var(--muted); background:transparent; border:1px solid var(--border); border-radius:99px; padding:5px 10px; cursor:pointer; line-height:1.2}
+.tiri-filtro .n{font-weight:700; color:var(--faint); font-variant-numeric:tabular-nums}
+.tiri-filtro:hover{border-color:var(--muted)}
+.tiri-filtro:focus-visible, .tiri-tutti:focus-visible{outline:2px solid var(--primary); outline-offset:2px}
+.tiri-filtro.acceso{background:var(--primary-soft); border-color:var(--primary); color:var(--text); font-weight:700}
+.tiri-filtro.acceso .n{color:var(--primary)}
+.tiri-filtri.filtrato .tiri-filtro:not(.acceso){opacity:.55}
+.tiri-filtro:disabled{opacity:.35; cursor:default}
+.tiri-filtri > span.tiri-leg{padding:0 4px}
+.tiri-tutti{font:inherit; font-size:12.5px; font-weight:700; color:var(--primary); background:none; border:0; padding:5px 6px; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+#sez-tiri-partita .card:nth-child(odd) .tiri-leg i.l-porta, #sez-tiri-partita .card:nth-child(odd) .tiri-leg i.l-resp{color:var(--c1)}
+#sez-tiri-partita .card:nth-child(even) .tiri-leg i.l-porta, #sez-tiri-partita .card:nth-child(even) .tiri-leg i.l-resp, #sez-tiri-partita .card:nth-child(even) .tiri-leg i.l-fuori{color:var(--c2)}
+#sez-tiri-partita .card:nth-child(odd) .tiri-leg i.l-fuori{color:var(--c2)}
+#sez-tiri-partita .tiri-leg i.l-porta{border-top:2.5px solid currentColor}
+#sez-tiri-partita .tiri-leg i.l-resp{border-top:2.5px dashed currentColor; position:relative; overflow:visible}
+#sez-tiri-partita .tiri-leg i.l-resp::after{content:""; position:absolute; right:-1px; top:-7px; width:2.5px; height:11px; background:currentColor; border-radius:1px}
+#sez-tiri-partita .tiri-leg i.l-fuori{border-top:2.5px dotted currentColor}
+
 </style>
 </head>
 <body>
@@ -1060,6 +1144,7 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
     <a href="#sez-persa-gol-partita" data-tab="partita">Palle perse e gol subiti</a>
     <a href="#sez-incampo-partita" data-tab="partita">Gol subiti e chi è in campo</a>
     <a href="#sez-flusso" data-tab="partita">Centralità di flusso</a>
+    <a href="#sez-minuti-box" data-tab="partita">Minuti di titolari e subentrati</a>
     <a href="#sez-formazione-partita" data-tab="partita">La formazione migliore</a>
     <a href="#sez-situazioni-partita" data-tab="partita">Situazioni che si ripetono</a>
     <a href="#sez-kpi-stat-allenamento" data-tab="allenamento">KPI da allenamento</a>
@@ -1332,6 +1417,13 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
       <div class="sez-testa"><span class="sez-num">16</span><h2>Centralità di flusso</h2></div>
       <p class="sez-desc">Chi è presente nelle azioni che finiscono in gol e in tiro, e chi le fa partire più spesso: tre classifiche, gol e tiri separati.</p>
       <div id="contenuto-flusso"></div>
+    </section>
+
+    <!-- 1.57.0: minuti di titolari e subentrati -->
+    <section id="sez-minuti-box" data-tab-sezione="partita">
+      <div class="sez-testa"><span class="sez-num">17</span><h2>Minuti di titolari e subentrati</h2></div>
+      <p class="sez-desc">Quanto gioca chi parte titolare e chi entra dalla panchina: la media, la metà centrale delle presenze e gli scostamenti minimo e massimo.</p>
+      <div id="contenuto-minuti-box"></div>
     </section>
 
     <!-- 7g. LA FORMAZIONE MIGLIORE (partita) -->
