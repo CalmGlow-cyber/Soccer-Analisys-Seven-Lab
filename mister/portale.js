@@ -105,7 +105,7 @@ const RENDER_PORTALE = {
   "persagol": f => renderPersaGol("contenuto-persa-gol-partita", "pgl-sel-partita", "persaGolPartita", f.partite, "partita"),
   "incampo": f => renderInCampo("contenuto-incampo-partita", "icp-sel-partita", "inCampoPartita", f.partite, "partita"),
   "formazione": () => renderFormazioneMigliore("partita"), "situazioni": () => renderSituazioni("partita"),
-  "thirdpass": f => renderThirdPass(f), "flusso": f => renderCentralitaFlusso(f),
+  "thirdpass": f => renderThirdPass(f), "flusso": f => renderCentralitaFlusso(f), "minuti": f => renderMinutiTitolari(f),
   "casafuori": f => renderCasaFuori(f), "campionato": f => renderCampionato(f),
   "kpi-all": f => renderKPIAllenamentoStat(f), "classifica-all": f => renderClassificaAllenamentoStat(f),
   "carico": () => renderAllenamenti(), "zone-all": f => renderZoneAllenamento(f),
@@ -252,7 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
    solo le sezioni che il portale mostra (quelle scelte nel pannello Mister). */
 const AREE_PORTALE = {
   partite: {tab: "partita", aree: {panoramica: ["lettura", "kpi", "andamento", "casafuori"], campionato: ["campionato"], attacco: ["tiri", "thirdpass", "golgame", "porta"], difesa: ["tiri", "respinte", "incampo"],
-    transizioni: ["zone", "persagol", "riconquista", "possesso"], giocatori: ["classifica"], formazioni: ["flusso", "formazione"], lezioni: ["situazioni"]}},
+    transizioni: ["zone", "persagol", "riconquista", "possesso"], giocatori: ["classifica"], formazioni: ["flusso", "minuti", "formazione"], lezioni: ["situazioni"]}},
   allenamenti: {tab: "allenamento", aree: {panoramica: ["kpi-all"], carico: ["carico"], transizioni: ["zone-all", "persagol-all"], giocatori: ["classifica-all"],
     formazioni: ["incampo-all", "formazione-all"], lezioni: ["situazioni-all"]}}
 };
