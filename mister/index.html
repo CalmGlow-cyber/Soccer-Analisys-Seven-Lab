@@ -966,6 +966,19 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
   .cf-partita select{max-width:100%; width:100%}
 }
 
+/* ---------- third pass e centralità di flusso (1.56.0) ---------- */
+.az-card{min-width:0}
+.az-lista{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+.az-lista li{display:grid; grid-template-columns:22px minmax(0, 1.2fr) minmax(0, 1fr) 4.6em; align-items:center; gap:8px; font-size:14px}
+.az-pos{display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--primary-soft); color:var(--primary); font-weight:800; font-size:12px}
+.az-lista li:first-child .az-pos{background:var(--primary); color:#fff}
+.az-nome{font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.az-barra-wrap{height:10px; background:color-mix(in srgb, var(--border) 45%, transparent); border-radius:99px; overflow:hidden}
+.az-barra{display:block; height:100%; border-radius:99px}
+.az-val{font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+.az-val .tenue{font-weight:600}
+@media (max-width:640px){ .az-lista li{grid-template-columns:22px minmax(0, 1.4fr) minmax(0, 0.8fr) 4.6em} }
+
 </style>
 <style>
 /* ---------- Portale Mister: solo telefono, una colonna ---------- */
@@ -1168,6 +1181,18 @@ html[data-tema="scuro"] .p-tabellone{background:#0C4E54}
       <div class="p-sez-testa"><h2>Situazioni che si ripetono</h2><p>Quello che è tornato in più partite.</p></div>
       <div class="p-contenuto"><div id="sez-situazioni-partita" class="p-orig">
       <div id="contenuto-situazioni-partita"></div>
+      </div></div>
+    </section>
+    <section id="p-sez-thirdpass" class="p-sez nascosto" data-tipo="partite">
+      <div class="p-sez-testa"><h2>Third pass</h2><p>Chi fa il passaggio che apre la parte decisiva delle azioni da gol e da tiro.</p></div>
+      <div class="p-contenuto"><div id="sez-third-pass" class="p-orig">
+      <div id="contenuto-third-pass"></div>
+      </div></div>
+    </section>
+    <section id="p-sez-flusso" class="p-sez nascosto" data-tipo="partite">
+      <div class="p-sez-testa"><h2>Centralità di flusso</h2><p>Chi è presente nelle azioni da gol e da tiro, e chi le fa partire.</p></div>
+      <div class="p-contenuto"><div id="sez-flusso" class="p-orig">
+      <div id="contenuto-flusso"></div>
       </div></div>
     </section>
     <section id="p-sez-casafuori" class="p-sez nascosto" data-tipo="partite">
