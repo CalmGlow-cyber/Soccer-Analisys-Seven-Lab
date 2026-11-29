@@ -976,6 +976,19 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
   .cf-partita select{max-width:100%; width:100%}
 }
 
+/* ---------- third pass e centralità di flusso (1.56.0) ---------- */
+.az-card{min-width:0}
+.az-lista{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:8px}
+.az-lista li{display:grid; grid-template-columns:22px minmax(0, 1.2fr) minmax(0, 1fr) 4.6em; align-items:center; gap:8px; font-size:14px}
+.az-pos{display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:var(--primary-soft); color:var(--primary); font-weight:800; font-size:12px}
+.az-lista li:first-child .az-pos{background:var(--primary); color:#fff}
+.az-nome{font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.az-barra-wrap{height:10px; background:color-mix(in srgb, var(--border) 45%, transparent); border-radius:99px; overflow:hidden}
+.az-barra{display:block; height:100%; border-radius:99px}
+.az-val{font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right}
+.az-val .tenue{font-weight:600}
+@media (max-width:640px){ .az-lista li{grid-template-columns:22px minmax(0, 1.4fr) minmax(0, 0.8fr) 4.6em} }
+
 </style>
 </head>
 <body>
@@ -1039,12 +1052,14 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
     <a href="#sez-respinte-partita" data-tab="partita">Respinte dei difensori</a>
     <a href="#sez-tiri-partita" data-tab="partita">Da dove si tira</a>
     <a href="#sez-golgame-partita" data-tab="partita">Zone tiro e assist gol</a>
+    <a href="#sez-third-pass" data-tab="partita">Third pass</a>
     <a href="#sez-porta-partita" data-tab="partita">Dove entra la palla in porta</a>
     <a href="#sez-subentrati" data-tab="partita">Impatto dei subentrati</a>
     <a href="#sez-possesso-partita" data-tab="partita">Possesso e momentum</a>
     <a href="#sez-riconquista" data-tab="partita">Tempo di riconquista</a>
     <a href="#sez-persa-gol-partita" data-tab="partita">Palle perse e gol subiti</a>
     <a href="#sez-incampo-partita" data-tab="partita">Gol subiti e chi è in campo</a>
+    <a href="#sez-flusso" data-tab="partita">Centralità di flusso</a>
     <a href="#sez-formazione-partita" data-tab="partita">La formazione migliore</a>
     <a href="#sez-situazioni-partita" data-tab="partita">Situazioni che si ripetono</a>
     <a href="#sez-kpi-stat-allenamento" data-tab="allenamento">KPI da allenamento</a>
@@ -1197,6 +1212,13 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
       <div id="contenuto-golgame-partita"></div>
     </section>
 
+    <!-- 1.56.0: third pass -->
+    <section id="sez-third-pass" data-tab-sezione="partita">
+      <div class="sez-testa"><span class="sez-num">09</span><h2>Third pass</h2></div>
+      <p class="sez-desc">Chi fa il passaggio che arriva due passaggi prima dell'assist: quello che apre la parte decisiva dell'azione. Primi 5, verso il gol e verso il tiro.</p>
+      <div id="contenuto-third-pass"></div>
+    </section>
+
     <!-- 6b4. DOVE ENTRA LA PALLA IN PORTA (punto d'ingresso dei gol fatti) -->
     <section id="sez-porta-partita" data-tab-sezione="partita">
       <div class="sez-testa"><span class="sez-num">10</span><h2>Dove entra la palla in porta</h2></div>
@@ -1303,6 +1325,13 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
           <select id="icp-sel-partita"></select></div>
       </div>
       <div id="contenuto-incampo-partita"></div>
+    </section>
+
+    <!-- 1.56.0: centralità di flusso -->
+    <section id="sez-flusso" data-tab-sezione="partita">
+      <div class="sez-testa"><span class="sez-num">16</span><h2>Centralità di flusso</h2></div>
+      <p class="sez-desc">Chi è presente nelle azioni che finiscono in gol e in tiro, e chi le fa partire più spesso: tre classifiche, gol e tiri separati.</p>
+      <div id="contenuto-flusso"></div>
     </section>
 
     <!-- 7g. LA FORMAZIONE MIGLIORE (partita) -->

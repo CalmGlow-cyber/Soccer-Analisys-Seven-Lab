@@ -8,9 +8,9 @@ const DATI_DEMO = {"Partite":[{"Match_ID":"P0","Data":"2026-04-05","Avversario":
    sito, se la revisione che ha caricato su GitHub è davvero online (mostrata in alto nella pagina).
    ===================================================================== */
 const VERSIONE_APP = {
-  numero: "1.55.0",
-  data: "2026-11-21",
-  note: "Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
+  numero: "1.56.0",
+  data: "2026-11-29",
+  note: "Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
 };
 
 /* =====================================================================
@@ -912,6 +912,8 @@ const SEZIONI_PORTALE = [
   {k: "incampo", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-incampo-partita", titolo: "Gol subiti e chi è in campo", desc: "Quanti gol prende la squadra con ogni giocatore in campo."},
   {k: "formazione", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-formazione-partita", titolo: "La formazione migliore", desc: "I sette che hanno funzionato meglio insieme."},
   {k: "situazioni", tipo: "partite", modi: ["stagione"], sez: "sez-situazioni-partita", titolo: "Situazioni che si ripetono", desc: "Quello che è tornato in più partite."},
+  {k: "thirdpass", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-third-pass", titolo: "Third pass", desc: "Chi fa il passaggio che apre la parte decisiva delle azioni da gol e da tiro."},
+  {k: "flusso", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-flusso", titolo: "Centralità di flusso", desc: "Chi è presente nelle azioni da gol e da tiro, e chi le fa partire."},
   {k: "casafuori", tipo: "partite", modi: ["stagione"], sez: "sez-casa-fuori", titolo: "Casa e fuori casa", desc: "Come rendiamo in casa e fuori, partita per partita."},
   {k: "campionato", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-campionato", titolo: "Campionato e avversarie", desc: "Classifica del girone, rapporti di forza e come affrontare ogni avversaria."},
   {k: "kpi-all", tipo: "allenamenti", modi: ["stagione"], sez: "sez-kpi-stat-allenamento", titolo: "Numeri degli allenamenti", desc: "Le statistiche delle partitelle."},
@@ -1363,7 +1365,7 @@ const CATEGORIE_DASHBOARD = {
   partita: [
     {k:"panoramica", tit:"Panoramica", dom:"Risultati, andamento, numeri di squadra e differenza fra casa e fuori.", ico:"pan", sez:["sez-kpi", "sez-andamento", "sez-casa-fuori"]},
     {k:"attacco", tit:"Attacco", breve:"Come e da dove creiamo e segniamo.", dom:"Come e da dove creiamo occasioni e segniamo.", ico:"att", tono:"v", lato:"fatti",
-      sez:["sez-tiri-partita", "sez-golgame-partita", "sez-porta-partita"], titoli:{"sez-tiri-partita":"Da dove tiriamo"},
+      sez:["sez-tiri-partita", "sez-third-pass", "sez-golgame-partita", "sez-porta-partita"], titoli:{"sez-tiri-partita":"Da dove tiriamo"},
       descrizioni:{"sez-tiri-partita":"Da dove partono i nostri tiri, come finiscono e quanto valevano le occasioni (xG). Richiede la posizione di ogni tiro nel CSV di SevenLab."}},
     {k:"difesa", tit:"Difesa", breve:"Da dove ci tirano, come entrano i gol, chi respinge.", dom:"Da dove ci tirano, dove entrano i gol, chi respinge e chi è in campo quando li prendiamo.", ico:"dif", tono:"r", lato:"subiti",
       sez:["sez-tiri-partita", "sez-respinte-partita", "sez-incampo-partita"], titoli:{"sez-tiri-partita":"Da dove ci tirano"},
@@ -1373,7 +1375,7 @@ const CATEGORIE_DASHBOARD = {
     {k:"giocatori", tit:"Giocatori", breve:"Classifica, tendenze, subentrati.", dom:"Chi rende di più, chi sta crescendo, chi entra e cambia la partita.", ico:"gio",
       sez:["sez-classifica", "sez-tendenze", "sez-subentrati", "sez-coinvolgimento-formazioni"]},
     {k:"formazioni", tit:"Formazioni", breve:"Chi gioca meglio insieme.", dom:"Chi gioca meglio insieme, con quale modulo e chi viene convocato.", ico:"for",
-      sez:["sez-formazione-partita", "sez-coinvolgimento-formazioni"]},
+      sez:["sez-flusso", "sez-formazione-partita", "sez-coinvolgimento-formazioni"]},
     {k:"campionato", tit:"Campionato e avversarie", breve:"Classifica, rapporti di forza, come affrontarle.", dom:"Classifica del girone, quanto è forte ogni squadra e cosa dicono i risultati di ogni avversaria.", ico:"cup", tono:"v",
       sez:["sez-campionato"]},
     {k:"lezioni", tit:"Cosa ci insegnano le partite", dom:"Le situazioni che si ripetono di partita in partita: da qui si capisce cosa allenare.", ico:"lez", tono:"o", largo:true,
@@ -1563,6 +1565,17 @@ function calcolaRiquadri(f, tab){
       const sb = analizzaSubentrati(f.partite, f.giocatori);
       const g = (sb.elenco || []).filter(x => x.subentrato && x.subentrato.partite >= 2 && x.contributoSubentrato > 0).sort((x, y) => y.impatto - x.impatto)[0];
       if(g) metti("giocatori", `<b>${esc(g.Giocatore)}</b> cambia le partite da subentrato: ${nf0(g.subentrato.gol)} gol e ${nf0(g.subentrato.assist)} assist in ${nf0(g.subentrato.partite)} ingressi.`, 1.4, "bene");
+    });
+    // ---- third pass e centralità di flusso (1.56.0) ----
+    prova(() => {
+      const a = analizzaAzioniOffensive(f.partite);
+      if(!a.partiteAnalizzate) return;
+      const tp = primiAzioni(a, "tiro", "third", 1)[0], tg = primiAzioni(a, "gol", "third", 1)[0];
+      if(tp) metti("attacco", `Il third pass, il passaggio che apre la parte decisiva dell'azione, lo fa più spesso <b>${esc(tp.nome)}</b>: ${nf0(tp.tiro.third)} volte in azioni finite in tiro${tg ? `; verso il gol <b>${esc(tg.nome)}</b> (${nf0(tg.gol.third)})` : ""}.`, 1.3, "bene");
+      const pg = primiAzioni(a, "gol", "presenza", 1)[0];
+      if(pg && a.nGol) metti("formazioni", `Il più presente nelle azioni da gol è <b>${esc(pg.nome)}</b>: tocca palla in ${nf0(pg.gol.presenza)} delle ${nf0(a.nGol)} azioni finite in gol.`, 1.5, "bene");
+      const av = a.giocatori.filter(x => x.gol.avvia + x.tiro.avvia > 0).sort((x, y) => (y.gol.avvia + y.tiro.avvia) - (x.gol.avvia + x.tiro.avvia))[0];
+      if(av) metti("formazioni", `Le azioni pericolose partono più spesso da <b>${esc(av.nome)}</b>: ${nf0(av.gol.avvia + av.tiro.avvia)} su ${nf0(a.nGol + a.nTiri)} (${nf0(av.gol.avvia)} finite in gol).`, 1.4, "bene");
     });
     // ---- formazioni ----
     prova(() => {
@@ -2246,6 +2259,141 @@ function renderCasaFuori(f){
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "visible" && campionato.dati && Date.now() - (campionato.dati.letti || 0) > 10 * 60000 && accessoCloud()) caricaCampionato(true);
 });
+
+
+/* =====================================================================================================
+   AZIONI DA GOL E DA TIRO (1.56.0, 29/11/2026). Andrea: nell'Attacco il «third pass», i primi 5 giocatori in
+   ordine decrescente; nelle Formazioni l'«indice di centralità di flusso individuale», cioè «quali giocatori
+   sono maggiormente presenti nelle azioni che portano a goal e a dei tiri e di conseguenza chi le inizia più
+   spesso, in 3 statistiche diverse», con gol e tiri divisi.
+   Come si ricostruisce un'azione dalla timeline di SevenLab (che non scrive chi riceve il passaggio): dal tiro
+   (o dal gol) si va indietro fra gli eventi della nostra squadra finché la palla resta nostra. L'azione si ferma
+   — prima — su un evento avversario, una palla persa, un passaggio sbagliato, un dribbling fallito, un tiro
+   precedente, un cambio, l'inizio di un tempo o una pausa di più di 15 secondi; e comincia — compreso — con un
+   recupero, una respinta, una parata del portiere o un calcio piazzato. Dentro restano passaggi riusciti e
+   dribbling riusciti.
+   - Assist = ultimo passaggio dell'azione, pre-assist = quello prima, third pass = quello ancora prima.
+   - Presenza (centralità di flusso) = in quante azioni il giocatore ha toccato palla, tiratore compreso.
+   - Chi la fa partire = il primo giocatore dell'azione (se l'azione è solo il tiro, il tiratore).
+   Gol e tiri sono separati: «tiri» sono i tiri che non sono diventati gol. Solo partite con la timeline.
+   ===================================================================================================== */
+const AZ_PAUSA_MAX_SEC = 15, AZ_MAX_EVENTI = 20, AZ_TIRI_STESSA_AZIONE_SEC = 3;
+function azioniOffensiveSessione(s){
+  if(!s || s.SoloEssenziali) return null;
+  const norm = normalizzaEventiSevenLab({eventi: s.Eventi, riepilogoTempi: s.RiepilogoTempi});
+  if(norm.formato !== "nuovo" || !norm.eventi.length) return null;
+  const ev = norm.eventi.slice().sort((a, b) => (a.secondoAssoluto - b.secondoAssoluto) || (a.idxOriginale - b.idxOriginale));
+  const f = (e, k) => e.raw[k] === "1" || e.raw[k] === 1;
+  const nostra = e => String(e.raw.Team || "").trim().toUpperCase() === "A";
+  const nome = e => String(e.raw.Giocatore || "").trim();
+  const gol = e => nostra(e) && (f(e, "Gol") || f(e, "Rigore segnato") || f(e, "Punizione segnata") || f(e, "Corner con gol"));
+  const tiro = e => nostra(e) && (f(e, "Tiro") || f(e, "Tiro in porta") || f(e, "Rigore tirato") || f(e, "Punizione tirata"));
+  const inizio = e => f(e, "Recupero") || f(e, "Respinta") || f(e, "Parata") || f(e, "Calcio angolo") || f(e, "Punizione tirata") || f(e, "Rigore tirato");
+  const ferma = e => f(e, "Passaggio sbagliato") || f(e, "Palla persa") || f(e, "Dribbling fallito") || f(e, "Cambio entra") || f(e, "Cambio esce")
+    || f(e, "Inizio partita") || f(e, "Fine 1° tempo") || f(e, "Inizio 2° tempo") || f(e, "Fine partita") || f(e, "Gol subito");
+  const conta = e => f(e, "Passaggio corretto") || f(e, "Dribbling riuscito");
+  // 1. i tiri: più righe dello stesso giocatore a pochi secondi sono lo stesso tiro (SevenLab scrive tiro, tiro in
+  //    porta e gol su righe diverse); se una delle righe è un gol, l'azione è da gol
+  const finali = [];
+  ev.forEach((e, i) => {
+    if(!(gol(e) || tiro(e))) return;
+    const ult = finali[finali.length - 1];
+    if(ult && ult.giocatore === nome(e) && e.secondoAssoluto - ult.t <= AZ_TIRI_STESSA_AZIONE_SEC && e.periodo === ult.periodo){ ult.gol = ult.gol || gol(e); ult.t = e.secondoAssoluto; return; }
+    finali.push({i, t: e.secondoAssoluto, t0: e.secondoAssoluto, periodo: e.periodo, giocatore: nome(e), gol: gol(e)});
+  });
+  // 2. per ogni tiro, l'azione all'indietro
+  return finali.filter(x => x.giocatore).map(x => {
+    const catena = [];
+    let prec = x.t0;
+    for(let j = x.i - 1; j >= 0 && catena.length < AZ_MAX_EVENTI; j--){
+      const e = ev[j];
+      if(e.periodo !== x.periodo || prec - e.secondoAssoluto > AZ_PAUSA_MAX_SEC) break;
+      if(!nostra(e) || ferma(e) || gol(e) || tiro(e)) break;
+      if(f(e, "Assist")) continue;
+      if(inizio(e)){ catena.push(e); break; }
+      if(conta(e)){ catena.push(e); prec = e.secondoAssoluto; }
+    }
+    catena.reverse();
+    const passaggi = catena.filter(e => f(e, "Passaggio corretto")).map(nome);
+    const presenti = new Set(catena.map(nome).filter(Boolean)); presenti.add(x.giocatore);
+    return {gol: x.gol, t: x.t, tiratore: x.giocatore, avvia: catena.length ? nome(catena[0]) : x.giocatore,
+      comeInizia: catena.length ? (f(catena[0], "Recupero") ? "recupero" : f(catena[0], "Respinta") ? "respinta" : f(catena[0], "Parata") ? "parata"
+        : (f(catena[0], "Calcio angolo") || f(catena[0], "Punizione tirata") || f(catena[0], "Rigore tirato")) ? "piazzato" : "passaggio") : "da solo",
+      passaggi, assist: passaggi[passaggi.length - 1] || null, preAssist: passaggi[passaggi.length - 2] || null, thirdPass: passaggi[passaggi.length - 3] || null,
+      presenti: [...presenti], durata: catena.length ? x.t - catena[0].secondoAssoluto : 0, sessione: s.Etichetta || ""};
+  });
+}
+/** Totali per giocatore su più partite: third pass, presenze e azioni avviate, separati fra gol e tiri senza gol. */
+function analizzaAzioniOffensive(partite){
+  const g = new Map(), azioni = [];
+  let partiteAnalizzate = 0;
+  const p = n => { if(!g.has(n)) g.set(n, {nome: n, gol: {third: 0, presenza: 0, avvia: 0}, tiro: {third: 0, presenza: 0, avvia: 0}}); return g.get(n); };
+  (partite || []).forEach(s => {
+    const a = azioniOffensiveSessione(s);
+    if(!a) return;
+    partiteAnalizzate++;
+    a.forEach(x => {
+      azioni.push(x);
+      const k = x.gol ? "gol" : "tiro";
+      if(x.thirdPass) p(x.thirdPass)[k].third++;
+      x.presenti.forEach(n => p(n)[k].presenza++);
+      if(x.avvia) p(x.avvia)[k].avvia++;
+    });
+  });
+  const giocatori = [...g.values()].filter(x => !nomeOspite(x.nome));
+  const nGol = azioni.filter(x => x.gol).length, nTiri = azioni.length - nGol;
+  return {partiteAnalizzate, azioni, giocatori, nGol, nTiri,
+    conThirdGol: azioni.filter(x => x.gol && x.thirdPass).length, conThirdTiro: azioni.filter(x => !x.gol && x.thirdPass).length};
+}
+/** Classifica dei primi `n` per una chiave, solo chi ha almeno 1. */
+function primiAzioni(a, k, campo, n){
+  return a.giocatori.filter(x => x[k][campo] > 0).sort((x, y) => (y[k][campo] - x[k][campo]) || ((y.gol[campo] + y.tiro[campo]) - (x.gol[campo] + x.tiro[campo])) || x.nome.localeCompare(y.nome, "it")).slice(0, n);
+}
+function htmlClassificaAzioni(titolo, sotto, elenco, valore, totale, colore){
+  const max = Math.max(1, ...elenco.map(valore));
+  return `<div class="card az-card"><div class="grafico-titolo">${esc(titolo)}</div><div class="grafico-sub">${sotto}</div>
+    ${elenco.length ? `<ol class="az-lista">${elenco.map((x, i) => `<li><span class="az-pos">${i + 1}</span><span class="az-nome">${esc(x.nome)}</span>
+      <span class="az-barra-wrap"><span class="az-barra" style="width:${(valore(x) / max * 100).toFixed(1)}%; background:var(--${colore})"></span></span>
+      <span class="az-val">${nf0(valore(x))}${totale ? `<span class="tenue"> su ${nf0(totale)}</span>` : ""}</span></li>`).join("")}</ol>`
+      : `<div class="vuoto">Ancora nessuna azione di questo tipo nel periodo scelto.</div>`}</div>`;
+}
+/** Attacco: il third pass, verso il gol e verso il tiro. */
+function renderThirdPass(f){
+  const cont = $("#contenuto-third-pass");
+  if(!cont) return;
+  const a = analizzaAzioniOffensive(f.partite);
+  if(!a.partiteAnalizzate){ cont.innerHTML = `<div class="vuoto">Serve la timeline degli eventi delle partite: nessuna partita del periodo ce l'ha.</div>`; return; }
+  cont.innerHTML = `<div class="griglia g-2">
+      ${htmlClassificaAzioni("Third pass verso il gol", `Il passaggio che arriva due passaggi prima dell'assist, nelle azioni finite in gol. ${nf0(a.conThirdGol)} gol su ${nf0(a.nGol)} hanno un third pass.`, primiAzioni(a, "gol", "third", 5), x => x.gol.third, 0, "success")}
+      ${htmlClassificaAzioni("Third pass verso il tiro", `Lo stesso passaggio, nelle azioni finite in un tiro che non è diventato gol. ${nf0(a.conThirdTiro)} tiri su ${nf0(a.nTiri)} hanno un third pass.`, primiAzioni(a, "tiro", "third", 5), x => x.tiro.third, 0, "c1")}
+    </div>
+    <p class="nota-piccola">Esempio: Balzarotti passa ad Anzini, Anzini a Giorgio, Giorgio a Balzarotti che segna. Assist di Giorgio, pre-assist di Anzini, <strong>third pass di Balzarotti</strong>. È il passaggio che dà il via alla parte decisiva dell'azione.</p>
+    <p class="nota-piccola">SevenLab non scrive chi riceve il passaggio: l'azione si ricostruisce dalla timeline, andando indietro dal tiro finché la palla resta nostra (si ferma su una palla persa, un passaggio sbagliato, un evento avversario o una pausa di più di ${nf0(AZ_PAUSA_MAX_SEC)} secondi). ${nf0(a.partiteAnalizzate)} ${a.partiteAnalizzate === 1 ? "partita analizzata" : "partite analizzate"}.</p>`;
+}
+/** Formazioni: centralità di flusso, in tre classifiche. */
+function renderCentralitaFlusso(f){
+  const cont = $("#contenuto-flusso");
+  if(!cont) return;
+  const a = analizzaAzioniOffensive(f.partite);
+  if(!a.partiteAnalizzate){ cont.innerHTML = `<div class="vuoto">Serve la timeline degli eventi delle partite: nessuna partita del periodo ce l'ha.</div>`; return; }
+  const tutte = a.nGol + a.nTiri;
+  const avvia = a.giocatori.filter(x => x.gol.avvia + x.tiro.avvia > 0).sort((x, y) => ((y.gol.avvia + y.tiro.avvia) - (x.gol.avvia + x.tiro.avvia)) || (y.gol.avvia - x.gol.avvia)).slice(0, 5);
+  const come = {};
+  a.azioni.forEach(x => { come[x.comeInizia] = (come[x.comeInizia] || 0) + 1; });
+  const comeTxt = Object.entries(come).sort((p, q) => q[1] - p[1]).map(([k, v]) => `${({recupero: "da un recupero", respinta: "da una respinta", parata: "da una parata", piazzato: "da un calcio piazzato", passaggio: "da un passaggio", "da solo": "con un'azione personale"})[k] || k} ${pctTxt(perc(v, tutte), 0)}`).join(", ");
+  cont.innerHTML = `<div class="griglia g-3 az-griglia">
+      ${htmlClassificaAzioni("Presenti nelle azioni da gol", `In quante delle ${nf0(a.nGol)} azioni finite in gol il giocatore ha toccato palla, tiratore compreso.`, primiAzioni(a, "gol", "presenza", 5), x => x.gol.presenza, a.nGol, "success")}
+      ${htmlClassificaAzioni("Presenti nelle azioni da tiro", `In quante delle ${nf0(a.nTiri)} azioni finite in un tiro senza gol il giocatore ha toccato palla.`, primiAzioni(a, "tiro", "presenza", 5), x => x.tiro.presenza, a.nTiri, "c1")}
+      ${htmlClassificaAzioni("Chi fa partire le azioni", `Il primo giocatore dell'azione (recupero, respinta, parata, calcio piazzato o primo passaggio), su tutte le ${nf0(tutte)} azioni finite in gol o in tiro.`, avvia, x => x.gol.avvia + x.tiro.avvia, tutte, "c3")}
+    </div>
+    <div class="tabella-scroll" style="margin-top:14px"><table class="az-tab"><caption class="solo-sr">Centralità di flusso per giocatore</caption>
+      <thead><tr><th scope="col">Giocatore</th><th scope="col">Presente nelle azioni da gol</th><th scope="col">Presente nelle azioni da tiro</th><th scope="col">Fa partire azioni da gol</th><th scope="col">Fa partire azioni da tiro</th></tr></thead>
+      <tbody>${a.giocatori.slice().sort((x, y) => (y.gol.presenza - x.gol.presenza) || (y.tiro.presenza - x.tiro.presenza)).map(x => `<tr><td>${esc(x.nome)}</td>
+        <td>${nf0(x.gol.presenza)} <span class="tenue">${a.nGol ? pctTxt(perc(x.gol.presenza, a.nGol), 0) : ""}</span></td><td>${nf0(x.tiro.presenza)} <span class="tenue">${a.nTiri ? pctTxt(perc(x.tiro.presenza, a.nTiri), 0) : ""}</span></td>
+        <td>${nf0(x.gol.avvia)}</td><td>${nf0(x.tiro.avvia)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="nota-piccola">Le nostre azioni da gol e da tiro partono ${comeTxt}.</p>
+    <p class="nota-piccola">La centralità di flusso dice chi «passa» dalle azioni pericolose: un giocatore con tanta presenza ma pochi gol e assist è quello che fa girare l'azione. SevenLab non scrive chi riceve il passaggio, quindi l'azione si ricostruisce dalla timeline andando indietro dal tiro finché la palla resta nostra. I numeri non sono divisi per i minuti giocati: chi gioca di più tende ad averne di più.</p>`;
+}
 
 /* ---- sincronizzazione ---- */
 const statoCloud = {inCorso: false, ultima: null, errore: null, ancora: false};
@@ -9681,6 +9829,8 @@ function render(){
   sicuro("renderSituazioni", () => renderSituazioni("allenamento"));
   sicuro("renderConfrontoAllenamento", () => renderConfrontoAllenamento(f));
   sicuro("renderQualita", () => renderQualita());
+  sicuro("renderThirdPass", () => renderThirdPass(f));
+  sicuro("renderCentralitaFlusso", () => renderCentralitaFlusso(f));
   sicuro("renderCasaFuori", () => renderCasaFuori(f));
   sicuro("renderCampionato", () => renderCampionato(f));
   sicuro("renderRiquadri", () => renderRiquadri(f)); // 1.53.0: Riepilogo e aree (dopo le sezioni: usa le loro tabelle)
