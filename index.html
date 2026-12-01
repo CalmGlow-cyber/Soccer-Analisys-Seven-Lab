@@ -1073,6 +1073,37 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
 #sez-tiri-partita .tiri-leg i.l-resp::after{content:""; position:absolute; right:-1px; top:-7px; width:2.5px; height:11px; background:currentColor; border-radius:1px}
 #sez-tiri-partita .tiri-leg i.l-fuori{border-top:2.5px dotted currentColor}
 
+/* ---------- precisione reale al tiro (1.60.0) ---------- */
+.pr-lista{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
+.pr-lista li.pr-poco{opacity:.55}
+.pr-testa{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px}
+.pr-testa b{font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pr-val{font-weight:800; font-size:18px; font-variant-numeric:tabular-nums}
+.pr-barra{display:flex; height:14px; border-radius:7px; overflow:hidden; background:var(--grid); gap:2px}
+.pr-barra i{display:block; min-width:4px}
+.pr-sotto{margin-top:4px; font-size:12.5px; color:var(--muted)}
+.pr-legenda{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:14px; font-size:12.5px; color:var(--muted)}
+.pr-legenda span{display:inline-flex; align-items:center; gap:6px}
+.pr-legenda i{display:inline-block; width:14px; height:10px; border-radius:3px}
+.tiri-leg i.specchio{border-radius:2px; width:14px; height:9px; background:none; border:2px solid currentColor; border-bottom:0; color:var(--c1)}
+
+/* 1.61.0: giocatore scelto nella precisione al tiro */
+.pr-lista li.pr-scelto{outline:2px solid var(--primary); outline-offset:6px; border-radius:6px; opacity:1}
+/* ---------- i migliori per fondamentale (1.62.0) ---------- */
+.fd-lista{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+.fd-lista li{display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:8px; align-items:center}
+.fd-lista li:first-child .az-pos{background:var(--primary); color:#fff}
+.fd-nome{min-width:0; display:flex; flex-direction:column; gap:2px}
+.fd-nome b{font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.fd-nome small{font-size:12px; color:var(--muted)}
+.fd-barra{display:block; height:5px; border-radius:3px; background:var(--grid); overflow:hidden; margin-top:2px}
+.fd-barra i{display:block; height:100%; background:var(--c1); border-radius:3px}
+.fd-val{font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; display:flex; flex-direction:column; align-items:flex-end; line-height:1.1}
+.fd-val small{font-size:11px; font-weight:600; color:var(--muted)}
+.fd-scelto .fd-nome b, tr.fd-scelto td:first-child{color:var(--primary)}
+.fd-lista li.fd-scelto{background:var(--primary-soft); border-radius:8px; padding:3px 4px; margin:-3px -4px}
+.fd-podio{font-weight:800; color:var(--success)}
+
 </style>
 </head>
 <body>
@@ -1136,6 +1167,7 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
     <a href="#sez-respinte-partita" data-tab="partita">Respinte dei difensori</a>
     <a href="#sez-tiri-partita" data-tab="partita">Da dove si tira</a>
     <a href="#sez-golgame-partita" data-tab="partita">Zone tiro e assist gol</a>
+    <a href="#sez-precisione-tiro" data-tab="giocatori">Precisione reale al tiro</a>
     <a href="#sez-third-pass" data-tab="partita">Third pass</a>
     <a href="#sez-porta-partita" data-tab="partita">Dove entra la palla in porta</a>
     <a href="#sez-subentrati" data-tab="partita">Impatto dei subentrati</a>
@@ -1162,6 +1194,7 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
     <a href="#sez-situazioni-allenamento" data-tab="allenamento">Situazioni che si ripetono</a>
     <a href="#sez-andamento-giocatore" data-tab="giocatori">Andamento per giocatore</a>
     <a href="#sez-giocatore" data-tab="giocatori">Vista giocatore</a>
+    <a href="#sez-fondamentali" data-tab="giocatori">I migliori per fondamentale</a>
     <a href="#sez-confronto" data-tab="giocatori">Confronto giocatori</a>
     <a href="#sez-persa-giocatore-partita" data-tab="giocatori">Dove perde palla</a>
     <a href="#sez-qualita">Qualità dei dati</a>
@@ -1295,6 +1328,13 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
       <div class="sez-testa"><span class="sez-num">09</span><h2>Zone di tiro e assist dei gol</h2></div>
       <p class="sez-desc">Da dove partono i tiri dei nostri gol e da dove arrivano gli assist.</p>
       <div id="contenuto-golgame-partita"></div>
+    </section>
+
+    <!-- 1.60.0: precisione reale al tiro -->
+    <section id="sez-precisione-tiro" data-tab-sezione="giocatori">
+      <div class="sez-testa"><span class="sez-num">09</span><h2>Precisione reale al tiro</h2></div>
+      <p class="sez-desc">Quanti tiri vanno verso lo specchio della porta, contando anche quelli respinti, e quanti di questi diventano gol: la mira separata dalla fortuna.</p>
+      <div id="contenuto-precisione-tiro"></div>
     </section>
 
     <!-- 1.56.0: third pass -->
@@ -1544,6 +1584,13 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
       <div class="sez-testa"><span class="sez-num">02</span><h2>Vista singolo giocatore</h2><span class="badge" id="badge-giocatore">—</span></div>
       <p class="sez-desc">Confronto delle percentuali del giocatore con la media di squadra e andamento delle sue partite. Cambia giocatore dal filtro in alto.</p>
       <div id="contenuto-giocatore"></div>
+    </section>
+
+    <!-- 1.62.0: i migliori per fondamentale -->
+    <section id="sez-fondamentali" data-tab-sezione="giocatori">
+      <div class="sez-testa"><span class="sez-num">05</span><h2>I migliori per fondamentale</h2></div>
+      <p class="sez-desc">Chi è il migliore della rosa in ogni fondamentale, a parità di minuti, e in cosa spicca ognuno. Portieri esclusi.</p>
+      <div id="contenuto-fondamentali"></div>
     </section>
 
     <!-- 7b. CONFRONTO TRA DUE GIOCATORI -->
