@@ -8,9 +8,9 @@ const DATI_DEMO = {"Partite":[{"Match_ID":"P0","Data":"2026-04-05","Avversario":
    sito, se la revisione che ha caricato su GitHub è davvero online (mostrata in alto nella pagina).
    ===================================================================== */
 const VERSIONE_APP = {
-  numero: "1.62.0",
+  numero: "1.62.1",
   data: "2026-12-01",
-  note: "Scheda Giocatori: area Fondamentali con i migliori della rosa in otto fondamentali e il punto forte di ognuno (portieri esclusi). Scheda Giocatori divisa in aree come Partite e Allenamento (Il giocatore, Al tiro, Palle perse, Confronto); la precisione reale al tiro sta in Giocatori. Attacco: precisione reale al tiro, cioè quanti tiri vanno verso lo specchio della porta (anche quelli respinti), giocatore per giocatore. Partite senza video: presenze, minuti, gol, assist e cartellini contano anche nella classifica e nei profili; le statistiche di gioco restano dalle sole partite con il video. Mappe dei tiri: le voci della legenda filtrano i tiri con un tocco; i tiri respinti finiscono con una barretta. Formazioni: box plot dei minuti giocati da titolari e subentrati, con media, scostamenti e dettaglio per giocatore. Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
+  note: "Correzione: errore «JWT issued at future» all'apertura sul PC (rinnovo dell'accesso uno alla volta e nuovo tentativo automatico). Scheda Giocatori: area Fondamentali con i migliori della rosa in otto fondamentali e il punto forte di ognuno (portieri esclusi). Scheda Giocatori divisa in aree come Partite e Allenamento (Il giocatore, Al tiro, Palle perse, Confronto); la precisione reale al tiro sta in Giocatori. Attacco: precisione reale al tiro, cioè quanti tiri vanno verso lo specchio della porta (anche quelli respinti), giocatore per giocatore. Partite senza video: presenze, minuti, gol, assist e cartellini contano anche nella classifica e nei profili; le statistiche di gioco restano dalle sole partite con il video. Mappe dei tiri: le voci della legenda filtrano i tiri con un tocco; i tiri respinti finiscono con una barretta. Formazioni: box plot dei minuti giocati da titolari e subentrati, con media, scostamenti e dettaglio per giocatore. Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
 };
 
 /* =====================================================================
@@ -853,11 +853,18 @@ async function esciCloud(){
   salvaAccessoCloud(null);
   if(a) try{ await fetch(CLOUD.url + "/auth/v1/logout", {method:"POST", headers:{"apikey": CLOUD.chiave, "Authorization":"Bearer " + a.access_token}}); }catch(e){}
 }
-/** Token valido, rinnovato se sta per scadere. null se non si è entrati o se il rinnovo non riesce. */
+/** Token valido, rinnovato se sta per scadere. null se non si è entrati o se il rinnovo non riesce.
+ *  1.62.1: un solo rinnovo alla volta. All'avvio partono insieme sincronizzazione, campionato e casa/fuori: prima
+ *  rinnovavano il token quattro volte in parallelo (log del cloud del 01/12/2026, 20:57:34). */
+let rinnovoInCorso = null;
 async function tokenCloud(){
   const a = accessoCloud();
   if(!a || !a.refresh_token) return null;
   if(a.access_token && a.scade - Date.now() > 60000) return a.access_token;
+  if(!rinnovoInCorso) rinnovoInCorso = rinnovaTokenCloud(a).finally(() => { rinnovoInCorso = null; });
+  return rinnovoInCorso;
+}
+async function rinnovaTokenCloud(a){
   try{
     const j = await chiamataAuth("token?grant_type=refresh_token", {refresh_token: a.refresh_token});
     const n = daRispostaAuth(j); if(!n.email) n.email = a.email; salvaAccessoCloud(n); return n.access_token;
@@ -866,6 +873,21 @@ async function tokenCloud(){
     return null;
   }
 }
+/** «JWT issued at future»: il token appena rinnovato porta un orario di emissione di una frazione di secondo avanti
+ *  rispetto all'orologio del database, che per un attimo lo rifiuta (01/12/2026, sul PC di Andrea). Si aspetta e si
+ *  riprova con lo stesso token: dopo uno o due secondi passa. */
+const tokenAppenaNato = (r, j) => r.status === 401 && /issued at future|iat/i.test(String((j && (j.message || j.msg || j.hint)) || ""));
+async function richiestaCloudConAttesa(fai){
+  let r, j = null;
+  for(let i = 0; i < 4; i++){
+    r = await fai();
+    if(r.ok || r.status !== 401) return {r, j: null};
+    j = await r.clone().json().catch(() => ({}));
+    if(!tokenAppenaNato(r, j)) return {r, j};
+    await new Promise(ok => setTimeout(ok, 1200 * (i + 1)));
+  }
+  return {r, j};
+}
 async function restCloud(metodo, query, corpo, prefer){
   const t = await tokenCloud();
   if(!t) throw new Error("Accesso scaduto: rientra con email e password.");
@@ -873,7 +895,7 @@ async function restCloud(metodo, query, corpo, prefer){
   if(corpo !== undefined) h["Content-Type"] = "application/json";
   if(prefer) h["Prefer"] = prefer;
   // invii e modifiche sono ripetibili senza danni (stessa riga, stesso contenuto): si riprova anche quelli
-  const r = await fetchSicuro(CLOUD.url + "/rest/v1/" + CLOUD.tabella + query, {method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo)}, {timeout: corpo === undefined ? 30000 : 60000, tentativi: 3});
+  const {r} = await richiestaCloudConAttesa(() => fetchSicuro(CLOUD.url + "/rest/v1/" + CLOUD.tabella + query, {method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo)}, {timeout: corpo === undefined ? 30000 : 60000, tentativi: 3}));
   if(!r.ok){
     const j = await r.json().catch(() => ({}));
     if(r.status === 401 || r.status === 403 || j.code === "42501") throw new Error("Questo account non è autorizzato a salvare i dati dell'app (serve la stessa email abilitata in SevenLab).");
@@ -946,8 +968,8 @@ async function restTabella(metodo, tabella, query, corpo, prefer){
   const h = {"apikey": CLOUD.chiave, "Authorization": "Bearer " + t};
   if(corpo !== undefined) h["Content-Type"] = "application/json";
   if(prefer) h["Prefer"] = prefer;
-  const r = await fetchSicuro(CLOUD.url + "/rest/v1/" + tabella + (query || ""), {method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo)}, {timeout: 45000, tentativi: metodo === "GET" ? 3 : 1});
-  if(!r.ok){ const j = await r.json().catch(() => ({})); throw new Error(j.message || ("Errore del cloud (" + r.status + ")")); }
+  const {r} = await richiestaCloudConAttesa(() => fetchSicuro(CLOUD.url + "/rest/v1/" + tabella + (query || ""), {method: metodo, headers: h, body: corpo === undefined ? undefined : JSON.stringify(corpo)}, {timeout: 45000, tentativi: metodo === "GET" ? 3 : 1}));
+  if(!r.ok){ const j = await r.json().catch(() => ({})); throw new Error(tokenAppenaNato(r, j) ? "Il cloud non ha ancora accettato il nuovo accesso: ricarica la pagina tra qualche secondo." : (j.message || ("Errore del cloud (" + r.status + ")"))); }
   return r.status === 204 ? null : r.json().catch(() => null);
 }
 /** Iscrizione alle notifiche di questo dispositivo (service worker sw.js nella radice del sito). */
