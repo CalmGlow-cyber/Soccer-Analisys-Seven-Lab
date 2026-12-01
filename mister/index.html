@@ -1063,6 +1063,37 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
 #sez-tiri-partita .tiri-leg i.l-resp::after{content:""; position:absolute; right:-1px; top:-7px; width:2.5px; height:11px; background:currentColor; border-radius:1px}
 #sez-tiri-partita .tiri-leg i.l-fuori{border-top:2.5px dotted currentColor}
 
+/* ---------- precisione reale al tiro (1.60.0) ---------- */
+.pr-lista{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
+.pr-lista li.pr-poco{opacity:.55}
+.pr-testa{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px}
+.pr-testa b{font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.pr-val{font-weight:800; font-size:18px; font-variant-numeric:tabular-nums}
+.pr-barra{display:flex; height:14px; border-radius:7px; overflow:hidden; background:var(--grid); gap:2px}
+.pr-barra i{display:block; min-width:4px}
+.pr-sotto{margin-top:4px; font-size:12.5px; color:var(--muted)}
+.pr-legenda{display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:14px; font-size:12.5px; color:var(--muted)}
+.pr-legenda span{display:inline-flex; align-items:center; gap:6px}
+.pr-legenda i{display:inline-block; width:14px; height:10px; border-radius:3px}
+.tiri-leg i.specchio{border-radius:2px; width:14px; height:9px; background:none; border:2px solid currentColor; border-bottom:0; color:var(--c1)}
+
+/* 1.61.0: giocatore scelto nella precisione al tiro */
+.pr-lista li.pr-scelto{outline:2px solid var(--primary); outline-offset:6px; border-radius:6px; opacity:1}
+/* ---------- i migliori per fondamentale (1.62.0) ---------- */
+.fd-lista{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:10px}
+.fd-lista li{display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:8px; align-items:center}
+.fd-lista li:first-child .az-pos{background:var(--primary); color:#fff}
+.fd-nome{min-width:0; display:flex; flex-direction:column; gap:2px}
+.fd-nome b{font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.fd-nome small{font-size:12px; color:var(--muted)}
+.fd-barra{display:block; height:5px; border-radius:3px; background:var(--grid); overflow:hidden; margin-top:2px}
+.fd-barra i{display:block; height:100%; background:var(--c1); border-radius:3px}
+.fd-val{font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap; display:flex; flex-direction:column; align-items:flex-end; line-height:1.1}
+.fd-val small{font-size:11px; font-weight:600; color:var(--muted)}
+.fd-scelto .fd-nome b, tr.fd-scelto td:first-child{color:var(--primary)}
+.fd-lista li.fd-scelto{background:var(--primary-soft); border-radius:8px; padding:3px 4px; margin:-3px -4px}
+.fd-podio{font-weight:800; color:var(--success)}
+
 </style>
 <style>
 /* ---------- Portale Mister: solo telefono, una colonna ---------- */
@@ -1265,6 +1296,18 @@ html[data-tema="scuro"] .p-tabellone{background:#0C4E54}
       <div class="p-sez-testa"><h2>Situazioni che si ripetono</h2><p>Quello che è tornato in più partite.</p></div>
       <div class="p-contenuto"><div id="sez-situazioni-partita" class="p-orig">
       <div id="contenuto-situazioni-partita"></div>
+      </div></div>
+    </section>
+    <section id="p-sez-fondamentali" class="p-sez nascosto" data-tipo="partite">
+      <div class="p-sez-testa"><h2>I migliori per fondamentale</h2><p>Chi è il migliore della rosa in ogni fondamentale, portieri esclusi.</p></div>
+      <div class="p-contenuto"><div id="sez-fondamentali" class="p-orig">
+      <div id="contenuto-fondamentali"></div>
+      </div></div>
+    </section>
+    <section id="p-sez-precisione" class="p-sez nascosto" data-tipo="partite">
+      <div class="p-sez-testa"><h2>Precisione reale al tiro</h2><p>Quanti tiri vanno verso lo specchio della porta, giocatore per giocatore.</p></div>
+      <div class="p-contenuto"><div id="sez-precisione-tiro" class="p-orig">
+      <div id="contenuto-precisione-tiro"></div>
       </div></div>
     </section>
     <section id="p-sez-thirdpass" class="p-sez nascosto" data-tipo="partite">
