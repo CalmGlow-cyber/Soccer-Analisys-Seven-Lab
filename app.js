@@ -8,9 +8,9 @@ const DATI_DEMO = {"Partite":[{"Match_ID":"P0","Data":"2026-04-05","Avversario":
    sito, se la revisione che ha caricato su GitHub è davvero online (mostrata in alto nella pagina).
    ===================================================================== */
 const VERSIONE_APP = {
-  numero: "1.62.1",
-  data: "2026-12-01",
-  note: "Correzione: errore «JWT issued at future» all'apertura sul PC (rinnovo dell'accesso uno alla volta e nuovo tentativo automatico). Scheda Giocatori: area Fondamentali con i migliori della rosa in otto fondamentali e il punto forte di ognuno (portieri esclusi). Scheda Giocatori divisa in aree come Partite e Allenamento (Il giocatore, Al tiro, Palle perse, Confronto); la precisione reale al tiro sta in Giocatori. Attacco: precisione reale al tiro, cioè quanti tiri vanno verso lo specchio della porta (anche quelli respinti), giocatore per giocatore. Partite senza video: presenze, minuti, gol, assist e cartellini contano anche nella classifica e nei profili; le statistiche di gioco restano dalle sole partite con il video. Mappe dei tiri: le voci della legenda filtrano i tiri con un tocco; i tiri respinti finiscono con una barretta. Formazioni: box plot dei minuti giocati da titolari e subentrati, con media, scostamenti e dettaglio per giocatore. Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
+  numero: "1.64.0",
+  data: "2026-12-03",
+  note: "Partite: area «Prepara la partita», l'andata contro la prossima avversaria raccontata a grafici (domanda, risposta, perché); in Transizioni i giri palla più frequenti (catene di tre passaggi). Confronti: la cella del valore migliore risalta in verde, quella peggiore si attenua. Radar del giocatore e del confronto sugli otto fondamentali con punteggio da 0 a 100 uguale per tutti; palle perse in rosso (più lungo = più palloni persi). Correzione: errore «JWT issued at future» all'apertura sul PC (rinnovo dell'accesso uno alla volta e nuovo tentativo automatico). Scheda Giocatori: area Fondamentali con i migliori della rosa in otto fondamentali e il punto forte di ognuno (portieri esclusi). Scheda Giocatori divisa in aree come Partite e Allenamento (Il giocatore, Al tiro, Palle perse, Confronto); la precisione reale al tiro sta in Giocatori. Attacco: precisione reale al tiro, cioè quanti tiri vanno verso lo specchio della porta (anche quelli respinti), giocatore per giocatore. Partite senza video: presenze, minuti, gol, assist e cartellini contano anche nella classifica e nei profili; le statistiche di gioco restano dalle sole partite con il video. Mappe dei tiri: le voci della legenda filtrano i tiri con un tocco; i tiri respinti finiscono con una barretta. Formazioni: box plot dei minuti giocati da titolari e subentrati, con media, scostamenti e dettaglio per giocatore. Third pass (Attacco) e centralità di flusso (Formazioni): chi apre l'azione decisiva, chi è presente nelle azioni da gol e da tiro, chi le fa partire. Casa e fuori casa, campionato e avversarie (21/11/2026): ogni partita sa se era in casa o fuori (dal calendario del girone, oppure segnato a mano) e c'è il confronto casa/fuori; nuova area «Campionato e avversarie» con classifica, indice di forza, rapporti di forza e «Come affrontare un'avversaria»; risultati aggiornabili incollando la pagina di Tuttocampo o caricando un Excel. Correzioni di Andrea (17/11/2026): pallini solo verdi o rossi; in Attacco solo i nostri tiri e in Difesa solo quelli subiti, con gol contro xG del lato giusto; respinte senza il conteggio «con posizione» quando ce l'hanno tutte; «Peso» diventa la quota sul totale; coppie di difensori con chi gioca davvero in difesa (adattati compresi); tendenze senza le partite con troppo poco gioco; azioni ogni 50' spiegate; «Tutti i dati» apre la scheda anche su iPhone. Riquadri per area anche nel Portale Mister. Portale Mister con icona propria (fascia MISTER) e link «Apri Analysis» per l'amministratore; testi senza nomi propri. Dashboard a riquadri (17/11/2026). Partite e Allenamento si aprono su un Riepilogo: i numeri chiave, «Le 3 cose da sapere» scritte dai dati e un riquadro con icona per ogni area (Panoramica, Attacco, Difesa, Transizioni, Giocatori, Formazioni, Cosa ci insegnano; in Allenamento anche Carico e fatica). Toccando un riquadro si vedono solo le sezioni di quell'area, con in cima «Cosa ci dice». Nessuna metrica tolta: cambiano solo posto e ordine. Comprende la 1.52.0 (tabelle a schede sul telefono). Comprende la 1.52.0."
 };
 
 /* =====================================================================
@@ -939,6 +939,8 @@ const SEZIONI_PORTALE = [
   {k: "thirdpass", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-third-pass", titolo: "Third pass", desc: "Chi fa il passaggio che apre la parte decisiva delle azioni da gol e da tiro."},
   {k: "flusso", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-flusso", titolo: "Centralità di flusso", desc: "Chi è presente nelle azioni da gol e da tiro, e chi le fa partire."},
   {k: "minuti", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-minuti-box", titolo: "Minuti di titolari e subentrati", desc: "Quanto giocano i titolari e quanto i subentrati: media, minimo e massimo."},
+  {k: "catene", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-catene", titolo: "Giri palla più frequenti", desc: "Le catene di tre passaggi che ripetiamo di più."},
+  {k: "prepara", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-prepara", titolo: "Prepara la partita", desc: "L'andata contro la prossima avversaria: cosa ci ha insegnato e cosa è cambiato."},
   {k: "casafuori", tipo: "partite", modi: ["stagione"], sez: "sez-casa-fuori", titolo: "Casa e fuori casa", desc: "Come rendiamo in casa e fuori, partita per partita."},
   {k: "campionato", tipo: "partite", modi: ["stagione", "singola"], sez: "sez-campionato", titolo: "Campionato e avversarie", desc: "Classifica del girone, rapporti di forza e come affrontare ogni avversaria."},
   {k: "kpi-all", tipo: "allenamenti", modi: ["stagione"], sez: "sez-kpi-stat-allenamento", titolo: "Numeri degli allenamenti", desc: "Le statistiche delle partitelle."},
@@ -1373,6 +1375,7 @@ document.addEventListener("DOMContentLoaded", () => {
    Il tasto «indietro» del telefono torna al Riepilogo. Il Portale Mister non cambia (ha il suo elenco di sezioni).
    ===================================================================================================== */
 const ICONE_RIQUADRI = {
+  pre: '<path d="M9 4h6v3H9zM7 5.5H5v15h14v-15h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 13l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   fon: '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
   cfr: '<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
   pan: '<path d="M4 19V10M10 19V5M16 19v-7M22 19H2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
@@ -1391,6 +1394,8 @@ const iconaRiquadro = (k, tono) => `<span class="rq-ico${tono ? " rq-" + tono : 
 const CATEGORIE_DASHBOARD = {
   partita: [
     {k:"panoramica", tit:"Panoramica", dom:"Risultati, andamento, numeri di squadra e differenza fra casa e fuori.", ico:"pan", sez:["sez-kpi", "sez-andamento", "sez-casa-fuori"]},
+    {k:"prepara", tit:"Prepara la partita", breve:"L'andata contro la prossima avversaria.", dom:"Cosa ci ha insegnato l'andata contro la prossima avversaria, com'è cambiata lei e come siamo cambiati noi.", ico:"pre", tono:"v",
+      sez:["sez-prepara"]},
     {k:"attacco", tit:"Attacco", breve:"Come e da dove creiamo e segniamo.", dom:"Come e da dove creiamo occasioni e segniamo.", ico:"att", tono:"v", lato:"fatti",
       sez:["sez-tiri-partita", "sez-third-pass", "sez-golgame-partita", "sez-porta-partita"], titoli:{"sez-tiri-partita":"Da dove tiriamo"},
       descrizioni:{"sez-tiri-partita":"Da dove partono i nostri tiri, come finiscono e quanto valevano le occasioni (xG). Richiede la posizione di ogni tiro nel CSV di SevenLab."}},
@@ -1398,7 +1403,7 @@ const CATEGORIE_DASHBOARD = {
       sez:["sez-tiri-partita", "sez-respinte-partita", "sez-incampo-partita"], titoli:{"sez-tiri-partita":"Da dove ci tirano"},
       descrizioni:{"sez-tiri-partita":"Da dove arrivano i tiri verso la nostra porta, come finiscono, dove entrano i gol e quanto valevano le occasioni concesse (xG)."}},
     {k:"transizioni", tit:"Transizioni", breve:"Palle perse, riconquista, possesso.", dom:"Dove perdiamo e recuperiamo palla, quanto ci mettiamo a riprenderla e quanto ci costa perderla.", ico:"tra", tono:"o",
-      sez:["sez-zone-partita", "sez-persa-gol-partita", "sez-riconquista", "sez-possesso-partita"]},
+      sez:["sez-zone-partita", "sez-catene", "sez-persa-gol-partita", "sez-riconquista", "sez-possesso-partita"]},
     {k:"giocatori", tit:"Giocatori", breve:"Classifica, tendenze, subentrati.", dom:"Chi rende di più, chi sta crescendo, chi entra e cambia la partita.", ico:"gio",
       sez:["sez-classifica", "sez-tendenze", "sez-subentrati", "sez-coinvolgimento-formazioni"]},
     {k:"formazioni", tit:"Formazioni", breve:"Chi gioca meglio insieme.", dom:"Chi gioca meglio insieme, con quale modulo e chi viene convocato.", ico:"for",
@@ -2928,6 +2933,395 @@ function renderFondamentali(f){
       </table></div>
     </div>
     <p class="nota-piccola">Portieri esclusi. Le percentuali hanno un minimo di tentativi; gol, assist, recuperi, respinte e palle perse sono rapportati a 50' giocati (una partita intera) e servono almeno ${nf0(FONDAMENTALI_MIN_MINUTI)}' in campo. Passaggi, dribbling, recuperi e palle perse vengono dalle partite con il video; gol e assist da tutte. Il tiro è la precisione reale (verso lo specchio della porta) della sezione «Al tiro». Il punto forte è il fondamentale in cui il giocatore sta più in alto rispetto a quanti sono in quella classifica (servono almeno 3 giocatori in classifica).</p>`;
+}
+
+/* ---- 1.63.0: radar del giocatore sui fondamentali, punteggio assoluto 0-100 ----
+   Andrea (03/12/2026): «i radar … devono settarsi per restituire i dati considerando un punteggio da 0 a 100 …
+   il 100 identifica il vettore massimo possibile a livello positivo … vorrei che fossero indicati i dati presenti nei
+   fondamentali, ma anche il dato relativo alle palle perse, perché vorrei capire se le palle perse sono tante»;
+   radar del singolo con la media dei pari ruolo, e di confronto con altri giocatori, pari ruolo o no.
+   Punteggio ASSOLUTO, non più relativo alla rosa: per le percentuali è la percentuale stessa (100 = tutti riusciti);
+   per i ritmi ogni 50' è la quota del tetto qui sotto (100 = il massimo che ci si può aspettare in una partita intera
+   di calcio a 7; oltre il tetto resta 100). Palle perse: più alto = ne perde di più (scelta di Andrea), in rosso. */
+const RADAR_TETTI_50 = {gol: 3, assist: 3, recuperi: 15, respinte: 15, perse: 15};
+const RADAR_ASSI_FOND = [
+  {k: "passaggi", breve: "Passaggio", et: "Passaggio", pct: true},
+  {k: "dribbling", breve: "Dribbling", et: "Dribbling", pct: true},
+  {k: "tiro", breve: "Tiro", et: "Tiro verso la porta", pct: true},
+  {k: "gol", breve: "Gol", et: "Finalizzazione"},
+  {k: "assist", breve: "Assist", et: "Ultimo passaggio"},
+  {k: "recuperi", breve: "Recuperi", et: "Recupero palla"},
+  {k: "respinte", breve: "Respinte", et: "Respinta"},
+  {k: "perse", breve: "Palle perse", et: "Palle perse", negativo: true}
+];
+/** Valori dei fondamentali per un insieme di righe (un giocatore o un gruppo: i gruppi sono sommati, cioè media pesata). */
+function profiloRadarFondamentali(righe, prec){
+  const tutte = righe || [], rv = tutte.filter(r => !r.SoloEssenziale);
+  const S = (l, c) => l.reduce((t, r) => t + N(r[c]), 0);
+  const o50 = (n, m) => m > 0 ? n / m * MINUTI_PARTITA_INTERA : null;
+  const minAll = S(tutte, "Minuti_Giocati"), minV = S(rv, "Minuti_Giocati");
+  const pc = S(rv, "Passaggi_Corretti"), ps = S(rv, "Passaggi_Sbagliati");
+  const dt = S(rv, "Dribbling_Tentati"), df = S(rv, "Dribbling_Falliti");
+  let sp = 0, gi = 0;
+  if(prec) new Set(tutte.map(r => r.Giocatore)).forEach(n => { const g = prec.get(n); if(g){ sp += g.specchio; gi += g.giudicabili; } });
+  const rr = rv.filter(r => r.Respinte !== null && r.Respinte !== undefined);
+  const rp = rv.filter(r => r.Palle_Perse !== null && r.Palle_Perse !== undefined);
+  const ritmo = (n, m, cosa) => m > 0 ? {v: o50(n, m), dett: `${nf0(n)} ${cosa} in ${nf0(m)}'`} : null;
+  return {
+    passaggi: pc + ps ? {v: perc(pc, pc + ps), dett: `${nf0(pc)} su ${nf0(pc + ps)}`} : null,
+    dribbling: dt ? {v: perc(dt - df, dt), dett: `${nf0(dt - df)} su ${nf0(dt)}`} : null,
+    tiro: gi ? {v: perc(sp, gi), dett: `${nf0(sp)} su ${nf0(gi)}`} : null,
+    gol: ritmo(S(tutte, "Gol"), minAll, "gol"),
+    assist: ritmo(S(tutte, "Assist"), minAll, "assist"),
+    recuperi: minV > 0 ? ritmo(S(rv, "Recuperi"), minV, "recuperi") : null,
+    respinte: rr.length ? ritmo(S(rr, "Respinte"), S(rr, "Minuti_Giocati"), "respinte") : null,
+    perse: rp.length ? ritmo(S(rp, "Palle_Perse"), S(rp, "Minuti_Giocati"), "perse") : null
+  };
+}
+function puntiRadar(asse, x){
+  if(!x || x.v === null || !Number.isFinite(x.v)) return 0;
+  return asse.pct ? Math.round(Math.max(0, Math.min(100, x.v))) : Math.min(100, Math.round(x.v / RADAR_TETTI_50[asse.k] * 100));
+}
+function testoRadar(asse, x){
+  if(!x || x.v === null || !Number.isFinite(x.v)) return "—";
+  return asse.pct ? pctTxt(x.v, 0) : `${nf(x.v, 1)} ogni 50'`;
+}
+/** Dati per il radar: stessa forma di datiRadarGiocatore (etichetta, testo, punteggio… per A e per il confronto). */
+function datiRadarFondamentali(righeA, righeB, partite){
+  let prec = null;
+  try{ if(partite) prec = new Map(analizzaPrecisione(partite).giocatori.map(g => [g.nome, g])); }catch(e){}
+  const A = profiloRadarFondamentali(righeA, prec), B = righeB ? profiloRadarFondamentali(righeB, prec) : {};
+  return RADAR_ASSI_FOND.filter(asse => A[asse.k] || B[asse.k]).map(asse => ({
+    chiave: asse.k, etichetta: asse.et, breve: asse.breve, negativo: !!asse.negativo, invertito: false, volume: false,
+    valore: A[asse.k] ? A[asse.k].v : null, valoreConfronto: B[asse.k] ? B[asse.k].v : null,
+    testo: testoRadar(asse, A[asse.k]), testoConfronto: testoRadar(asse, B[asse.k]),
+    dett: A[asse.k] ? A[asse.k].dett : "", dettConfronto: B[asse.k] ? B[asse.k].dett : "",
+    punteggio: puntiRadar(asse, A[asse.k]), punteggioConfronto: puntiRadar(asse, B[asse.k])
+  }));
+}
+const NOTA_RADAR_FOND = `Punteggio da 0 a 100 uguale per tutti, non relativo alla rosa: per passaggio, dribbling e tiro è la percentuale (100 = tutti riusciti; per il tiro, tutti verso lo specchio della porta); per gli altri vertici 100 è il massimo che ci si aspetta in una partita intera di 50': ${RADAR_TETTI_50.gol} gol, ${RADAR_TETTI_50.assist} assist, ${RADAR_TETTI_50.recuperi} recuperi, ${RADAR_TETTI_50.respinte} respinte. <strong style="color:var(--danger)">Palle perse</strong>, in rosso, va letto al contrario: più è lungo, più palloni perde (100 = ${RADAR_TETTI_50.perse} ogni 50'). Passaggi, dribbling, recuperi, respinte e palle perse vengono dalle partite con il video; gol e assist da tutte.`;
+
+/** 1.63.1: classe della cella nella tabella del radar: il valore migliore fra giocatore e confronto risalta, l'altro si
+ *  attenua. Palle perse, gol subiti e gli altri assi «meno è meglio» al contrario; i dati di volume (tiri subiti) no. */
+function esitoRadar(d, perGiocatore){
+  const a = d.valore, b = d.valoreConfronto;
+  if(d.volume || a === null || b === null || a === undefined || b === undefined || !Number.isFinite(a) || !Number.isFinite(b)) return "";
+  if(Math.abs(a - b) < 1e-9) return "";
+  const menoMeglio = d.negativo || d.invertito;
+  const vinceA = menoMeglio ? a < b : a > b;
+  return (perGiocatore ? vinceA : !vinceA) ? " conf-migliore" : " conf-peggiore";
+}
+/* ---- 1.64.0: «Prepara la partita» (area Partite) ----
+   Andrea (03/12/2026): rendere le analisi della partita d'andata utili per affrontare la stessa squadra al ritorno,
+   capendo i nostri punti deboli e definendo la strategia. «Non vorrei delle insight di testo inutili, voglio dei
+   grafici che mi mostrino il perché … un grafico deve avere la domanda e la risposta a descrizione del grafico e
+   soprattutto dei colori e delle forme che ci facciano capire chiaramente come e perché questa insight è importante».
+   Ogni scheda: titolo = la domanda, sottotitolo = la risposta calcolata, grafico = il perché.
+   Colori: verde = buono per noi, rosso = cattivo per noi, grigio = neutro; c1/c2 = noi/loro come nel resto dell'app.
+   Usa sempre tutta la stagione (non il filtro del periodo): l'andata può essere di mesi fa. */
+const prepara = {scelta: null, ultimoF: null};
+
+function avversarieCampionato(){
+  const d = datiCampionato();
+  if(!d || !d.partite || !d.partite.length) return null;
+  const cl = classificaCampionato(d);
+  const noi = cl.squadre.find(s => eNostra(s.nome, d)) || null;
+  return {d, cl, noi, squadre: cl.squadre.filter(s => !eNostra(s.nome, d))};
+}
+/** Le nostre partite (con il file) contro una squadra, dalla più recente. */
+function partiteControSquadra(nome){
+  return ((stato.ds && stato.ds.partite) || []).filter(p => somiglianzaNomi(p.Avversario, nome) >= 0.6)
+    .sort((a, b) => (b.Data || 0) - (a.Data || 0));
+}
+/** Proposta di partenza: la prima avversaria dell'andata che non abbiamo ancora ritrovato (ordine del ritorno). */
+function avversariaProposta(av){
+  if(!av || !av.noi) return av && av.squadre[0] ? av.squadre[0].nome : null;
+  const volte = new Map();
+  av.noi.gare.forEach(g => volte.set(g.avv, (volte.get(g.avv) || 0) + 1));
+  const prima = av.noi.gare.find(g => volte.get(g.avv) === 1 && partiteControSquadra(g.avv).length);
+  return prima ? prima.avv : (av.squadre[0] ? av.squadre[0].nome : null);
+}
+
+/* ---- i numeri di squadra di un insieme di partite (per «noi all'andata» e «noi oggi») ---- */
+function metrichePrepara(partite){
+  const conVideo = (partite || []).filter(p => !p.SoloEssenziali);
+  if(!conVideo.length) return null;
+  const ids = new Set(conVideo.map(p => p.Match_ID)), n = conVideo.length;
+  const righe = (stato.ds.giocatori || []).filter(g => ids.has(g.Match_ID) && !g.SoloEssenziale);
+  const S = c => righe.reduce((t, r) => t + N(r[c]), 0);
+  const pc = S("Passaggi_Corretti"), pt = pc + S("Passaggi_Sbagliati");
+  const perse = conVideo.flatMap(p => (p.EventiZona || []).filter(z => z.tipo === "persa"));
+  let tiri = null; try{ tiri = analizzaTiri(conVideo); }catch(e){}
+  let prec = null; try{ prec = analizzaPrecisione(conVideo).squadra; }catch(e){}
+  const out = [];
+  const m = (k, et, v, fmt, meglio) => { if(v !== null && v !== undefined && Number.isFinite(v)) out.push({k, et, v, fmt, meglio}); };
+  m("golSubiti", "Gol subiti a partita", conVideo.reduce((t, p) => t + N(p.Gol_Subiti), 0) / n, v => nf(v, 1), "basso");
+  if(stato.ds.haPallePerse) m("perse", "Palle perse a partita", S("Palle_Perse") / n, v => nf(v, 1), "basso");
+  if(perse.length >= 5) m("perseTerzo", "Palle perse nel nostro terzo", perc(perse.filter(z => z.x < CAMPO_LUNGHEZZA_M / 3).length, perse.length), v => pctTxt(v, 0), "basso");
+  if(tiri && tiri.partiteSubiti) m("tiriSubiti", "Tiri concessi a partita", tiri.loro.n / tiri.partiteSubiti, v => nf(v, 1), "basso");
+  if(tiri && tiri.loro.n >= 4) m("tiriVicini", "Tiri concessi da entro 8 m", perc(tiri.loro.fasce[0].tiri, tiri.loro.n), v => pctTxt(v, 0), "basso");
+  if(pt >= 20) m("passaggi", "Passaggi riusciti", perc(pc, pt), v => pctTxt(v, 0), "alto");
+  m("recuperi", "Recuperi a partita", S("Recuperi") / n, v => nf(v, 1), "alto");
+  if(prec && prec.giudicabili >= 4) m("mira", "Tiri verso la porta", prec.precisione, v => pctTxt(v, 0), "alto");
+  return {n, metriche: out};
+}
+
+/* ---- disegni ---- */
+function htmlCampoPerse(episodi){
+  // il nostro campo visto di lato: nostra porta a sinistra; righe = fasce, colonne = terzi
+  const cella = Array.from({length: 3}, () => [0, 0, 0]);
+  episodi.forEach(ep => {
+    if(!Number.isFinite(ep.x) || !Number.isFinite(ep.y)) return;
+    const c = Math.min(2, Math.max(0, Math.floor(ep.x / CAMPO_LUNGHEZZA_M * 3))), r = Math.min(2, Math.max(0, Math.floor(ep.y / CAMPO_LARGHEZZA_M * 3)));
+    cella[r][c]++;
+  });
+  const max = Math.max(1, ...cella.flat());
+  return `<div class="pp-campo" role="img" aria-label="Dove abbiamo perso i palloni diventati gol">
+    ${cella.map(riga => riga.map(v => `<div class="pp-cella${v ? " piena" : ""}" style="--forza:${(v / max).toFixed(2)}">${v ? `<b>${nf0(v)}</b>` : ""}</div>`).join("")).join("")}
+    <span class="pp-porta pp-porta-noi" aria-hidden="true"></span><span class="pp-porta pp-porta-loro" aria-hidden="true"></span>
+  </div>
+  <div class="pp-terzi"><span>nostro terzo</span><span>centrocampo</span><span>loro terzo</span></div>`;
+}
+function htmlBarraGol(nPerse, nAltri){
+  const tot = nPerse + nAltri;
+  if(!tot) return "";
+  return `<div class="pp-barra" role="img" aria-label="${nPerse} gol da palle perse, ${nAltri} da altre azioni">
+    ${nPerse ? `<span class="pp-rosso" style="flex:${nPerse}">${nf0(nPerse)}</span>` : ""}${nAltri ? `<span class="pp-grigio" style="flex:${nAltri}">${nf0(nAltri)}</span>` : ""}
+  </div>
+  <div class="pp-legenda"><span><i class="pp-rosso"></i>gol nati da una nostra palla persa (entro 15")</span><span><i class="pp-grigio"></i>gol nati da altre azioni</span></div>`;
+}
+function htmlFormazioniSaldo(lista){
+  const max = Math.max(1, ...lista.map(x => Math.abs(x.saldo)));
+  return `<ol class="pp-form">${lista.map(x => {
+    const cls = x.saldo > 0 ? "verde" : x.saldo < 0 ? "rosso" : "grigio";
+    const w = Math.max(4, Math.abs(x.saldo) / max * 50);
+    return `<li><div class="pp-form-nomi">${nomiFormazione(x, true)}</div>
+      <div class="pp-form-riga"><span class="pp-asse"><i class="pp-${cls}" style="${x.saldo >= 0 ? "left:50%" : `right:50%`};width:${w}%"></i></span>
+      <span class="pp-form-val pp-t-${cls}">${saldoTxt(x.saldo)}</span><span class="pp-form-min">${nf0(x.gf)}-${nf0(x.ga)} in ${nf0(x.minuti)}'</span></div></li>`;
+  }).join("")}</ol>
+  <div class="pp-legenda"><span><i class="pp-verde"></i>in vantaggio quando erano in campo insieme</span><span><i class="pp-rosso"></i>in svantaggio</span><span><i class="pp-grigio"></i>in pari</span></div>`;
+}
+function htmlDumbbell(prima, dopo){
+  const righe = prima.metriche.filter(a => dopo.metriche.some(b => b.k === a.k)).map(a => {
+    const b = dopo.metriche.find(x => x.k === a.k);
+    const diff = b.v - a.v, rel = Math.abs(diff) / Math.max(Math.abs(a.v), Math.abs(b.v), 0.0001);
+    const stato_ = rel < 0.05 ? "uguale" : ((a.meglio === "alto" ? diff > 0 : diff < 0) ? "meglio" : "peggio");
+    return {a, b, stato: stato_};
+  });
+  const html = righe.map(({a, b, stato: s}) => {
+    const max = Math.max(a.v, b.v) * 1.15 || 1, pa = a.v / max * 100, pb = b.v / max * 100;
+    const cls = s === "meglio" ? "verde" : s === "peggio" ? "rosso" : "grigio";
+    return `<li class="pp-db-${s}"><div class="pp-db-testa"><span>${esc(a.et)}</span><span class="pp-db-val"><span class="tenue">${a.fmt(a.v)}</span> → <b class="pp-t-${cls}">${b.fmt(b.v)}</b> <span class="pp-db-esito pp-t-${cls}">${s === "meglio" ? "▲ meglio" : s === "peggio" ? "▼ peggio" : "= uguale"}</span></span></div>
+      <div class="pp-db-pista"><span class="pp-db-linea pp-${cls}" style="left:${Math.min(pa, pb)}%;width:${Math.abs(pb - pa)}%"></span>
+      <span class="pp-db-prima" style="left:${pa}%" title="All'andata: ${a.fmt(a.v)}"></span><span class="pp-db-dopo pp-${cls}" style="left:${pb}%" title="Oggi: ${b.fmt(b.v)}"></span></div></li>`;
+  }).join("");
+  return {righe, html: `<ol class="pp-db">${html}</ol>
+    <div class="pp-legenda"><span><i class="pp-db-l-prima"></i>all'andata</span><span><i class="pp-verde pp-tondo"></i>oggi, meglio</span><span><i class="pp-rosso pp-tondo"></i>oggi, peggio</span><span><i class="pp-grigio pp-tondo"></i>oggi, uguale</span></div>`};
+}
+
+function renderPrepara(f){
+  const cont = document.getElementById("contenuto-prepara");
+  if(!cont) return;
+  prepara.ultimoF = f;
+  const av = avversarieCampionato();
+  if(!av){
+    cont.innerHTML = `<div class="vuoto">Servono i risultati del campionato (area «Campionato e avversarie»)${campionato.errore ? ": " + esc(campionato.errore) : ""}.</div>`;
+    return;
+  }
+  if(!prepara.scelta || !av.squadre.some(s => s.nome === prepara.scelta)) prepara.scelta = avversariaProposta(av);
+  const sq = av.squadre.find(s => s.nome === prepara.scelta);
+  const opzioni = av.squadre.slice().sort((a, b) => (partiteControSquadra(b.nome).length > 0) - (partiteControSquadra(a.nome).length > 0) || a.nome.localeCompare(b.nome, "it"))
+    .map(s => `<option value="${esc(s.nome)}"${s.nome === prepara.scelta ? " selected" : ""}>${esc(nomeBreveCamp(s.nome))}${partiteControSquadra(s.nome).length ? "" : " (nessuna partita registrata)"}</option>`).join("");
+  const andata = partiteControSquadra(prepara.scelta)[0] || null;
+  const campo = andata ? campoPartita(andata) : null;
+  const testa = `<div class="toolbar pp-toolbar"><div class="campo"><label for="prep-sel">Prossima avversaria</label><select id="prep-sel">${opzioni}</select></div>
+    ${andata ? `<div class="pp-andata"><span class="tenue">Andata</span> <b>${esc(dataCorta(andata.Data))} · ${campo && campo.campo === "fuori" ? `${esc(nomeBreveCamp(prepara.scelta))} – noi` : `noi – ${esc(nomeBreveCamp(prepara.scelta))}`}</b>
+      <span class="pp-ris pp-ris-${andata.Gol_Fatti > andata.Gol_Subiti ? "v" : andata.Gol_Fatti < andata.Gol_Subiti ? "p" : "x"}">${campo && campo.campo === "fuori" ? `${nf0(andata.Gol_Subiti)}-${nf0(andata.Gol_Fatti)}` : `${nf0(andata.Gol_Fatti)}-${nf0(andata.Gol_Subiti)}`}</span></div>` : ""}</div>`;
+  const schede = [];
+  const scheda = (domanda, risposta, corpo, largo) => schede.push(`<div class="card pp-card${largo ? " pp-largo" : ""}"><div class="grafico-titolo">${domanda}</div><div class="pp-risposta">${risposta}</div>${corpo}</div>`);
+  const grafici = [];
+
+  if(andata && !andata.SoloEssenziali){
+    // 1. quando abbiamo sofferto
+    let pm = null, mo = null;
+    try{ pm = possessoMisuratoPartita(andata); mo = pm ? momentumPartita(andata, pm) : null; }catch(e){}
+    if(mo){
+      const sub = mo.gol.filter(g => !g.nostro);
+      const nelTratto = mo.peggiore ? sub.filter(g => g.minuto >= mo.peggiore.da && g.minuto <= mo.peggiore.al + 1).length : 0;
+      const inRipartenza = sub.filter(g => g.primaNoi >= g.primaLoro).length;
+      let risp = mo.peggiore ? `Dal <b>${mo.peggiore.da}' al ${mo.peggiore.al}'</b> la palla è stata loro per il <b>${nf((1 - mo.peggiore.quota) * 100, 0)}%</b>` : "Possesso equilibrato";
+      if(sub.length && nelTratto) risp += `: lì sono arrivati <b>${nf0(nelTratto)} dei ${nf0(sub.length)} gol subiti</b>.`;
+      else if(sub.length) risp += `, ma i gol subiti sono arrivati altrove: <b>${nf0(inRipartenza)} su ${nf0(sub.length)}</b> mentre la palla era soprattutto nostra, cioè ${inRipartenza * 2 >= sub.length ? "<b>in ripartenza</b>: attenzione alle palle perse quando attacchiamo" : "dopo i loro possessi"}.`;
+      else risp += ".";
+      scheda("Quando abbiamo sofferto all'andata?", risp, `<div class="grafico-wrap" style="height:260px"><canvas id="gr-prep-momentum"></canvas></div>
+        <div class="pos-legenda"><span><i style="background:var(--c1)"></i>palla soprattutto nostra</span><span><i style="background:var(--c2)"></i>palla soprattutto loro</span><span><b style="color:var(--c1)">▲</b> nostro gol</span><span><b style="color:var(--c2)">▼</b> gol subito</span></div>`);
+      grafici.push(() => creaGrafico("gr-prep-momentum", configMomentum(mo, typeof paletteMomentumSchermo === "function" ? paletteMomentumSchermo() : {noi: colore("c1"), loro: colore("c2"), testo: colore("muted"), tenue: colore("faint"), griglia: colore("grid")}, false)));
+    } else {
+      let gol = []; try{ gol = golConPunteggio(andata); }catch(e){}
+      const fasce = Array.from({length: 11}, (_, i) => ({et: `${i * 5}'`, f: 0, s: 0}));
+      gol.forEach(g => { const i = Math.min(10, Math.floor(g.t / 300)); if(g.nostro) fasce[i].f++; else fasce[i].s++; });
+      const sub = gol.filter(g => !g.nostro);
+      const secondo = sub.filter(g => g.t >= 25 * 60).length;
+      scheda("Quando abbiamo sofferto all'andata?", sub.length ? `I gol subiti sono arrivati al <b>${sub.map(g => Math.ceil(g.t / 60) + "'").join(", ")}</b>${sub.length >= 2 ? ` (${nf0(secondo)} su ${nf0(sub.length)} nel secondo tempo)` : ""}.` : "All'andata non abbiamo subito gol.",
+        `<div class="grafico-wrap" style="height:240px"><canvas id="gr-prep-gol"></canvas></div>`);
+      grafici.push(() => creaGrafico("gr-prep-gol", {type: "bar", data: {labels: fasce.map(x => x.et), datasets: [
+        {label: "Nostri gol", data: fasce.map(x => x.f), backgroundColor: colore("success"), borderRadius: 4, stack: "g"},
+        {label: "Gol subiti", data: fasce.map(x => -x.s), backgroundColor: colore("danger"), borderRadius: 4, stack: "g"}]},
+        options: baseOpzioni({scales: {x: {stacked: true, ticks: {color: colore("muted"), font: {size: 11}}, grid: {display: false}},
+          y: {stacked: true, ticks: {color: colore("muted"), stepSize: 1, callback: v => Math.abs(v)}, grid: {color: colore("grid")}, title: {display: true, text: "gol ogni 5 minuti", color: colore("muted")}}},
+          plugins: {tooltip: {callbacks: {label: c => `${c.dataset.label}: ${Math.abs(c.parsed.y)}`}}}})}));
+    }
+    // 2. da dove ci hanno tirato
+    let t = null; try{ t = analizzaTiri([andata]); }catch(e){}
+    if(t && t.loro.n){
+      const vicini = t.loro.fasce[0], golV = vicini.gol, gol = t.loro.gol;
+      scheda("Da dove ci hanno tirato?", `<b>${nf0(vicini.tiri)} tiri su ${nf0(t.loro.n)}</b> da dentro gli 8 metri${gol ? `, e da lì ${golV === gol ? (gol === 1 ? "è arrivato l'unico gol" : `sono arrivati tutti i ${nf0(gol)} gol`) : `${nf0(golV)} dei ${nf0(gol)} gol`}` : ""}: ${perc(vicini.tiri, t.loro.n) >= 40 ? "bisogna chiudere l'area" : "ci hanno tirato soprattutto da lontano"}.`,
+        `<div class="grafico-wrap-meta"><canvas id="gr-prep-tiri" width="640" height="768"></canvas></div>
+        <div class="tiri-legenda"><span class="tiri-leg"><i class="pal"></i>gol subito</span><span class="tiri-leg"><i class="p" style="background:color-mix(in srgb, var(--c2) 55%, transparent); box-shadow:inset 0 0 0 1.5px var(--c2)"></i>parata</span><span class="tiri-leg"><i class="f" style="box-shadow:inset 0 0 0 2px var(--c2)"></i>tiro senza parata</span><span class="tiri-leg"><i class="a"></i>8 e 16 m</span></div>`);
+      grafici.push(() => disegnaCampoTiriMeta(document.getElementById("gr-prep-tiri"), t.subiti, Object.assign({}, optsCampoSchermo(), {colore: colore("c2"), coloreGol: colore("danger"), porta: "sinistra"})));
+    }
+    // 3. da dove nascono i gol subiti
+    let pg = null; try{ pg = analizzaPersaGol([andata], "partita"); }catch(e){}
+    if(pg && N(andata.Gol_Subiti) > 0){
+      const ep = pg.episodi || [], nPerse = ep.length, altri = Math.max(0, N(andata.Gol_Subiti) - nPerse);
+      const nelTerzo = ep.filter(e => Number.isFinite(e.x) && e.x < CAMPO_LUNGHEZZA_M / 3).length;
+      scheda("Come sono nati i gol che ci hanno fatto?", nPerse ? `<b>${nf0(nPerse)} gol su ${nf0(nPerse + altri)}</b> sono nati da una nostra palla persa${nelTerzo ? `, ${nelTerzo === nPerse ? (nPerse === 1 ? "persa" : "tutte perse") : nf0(nelTerzo) + (nelTerzo === 1 ? " persa" : " perse")} <b>nel nostro terzo</b>` : ""}: ${nelTerzo ? "uscire dalla difesa con meno rischi" : "attenzione alle ripartenze"}.` : `Nessun gol è nato da una nostra palla persa: li hanno costruiti loro.`,
+        `${htmlBarraGol(nPerse, altri)}${nPerse ? `<div class="pp-sotto">Dove abbiamo perso quei palloni (la nostra porta è a sinistra):</div>${htmlCampoPerse(ep)}<div class="pp-chi">${ep.map(e => `${esc(cognome(e.giocatore))} <span class="tenue">${Math.round(e.secondi)}" prima del gol</span>`).join(" · ")}</div>` : ""}`);
+    }
+    // 4. chi ha tenuto meglio
+    let fz = null; try{ fz = analizzaFormazioni([andata], "partita"); }catch(e){}
+    const lista = fz && fz.formazioni ? fz.formazioni.filter(x => x.minuti >= 3).sort((a, b) => (b.saldo - a.saldo) || (b.minuti - a.minuti)).slice(0, 6) : [];
+    if(lista.length >= 2){
+      const best = lista[0], worst = lista[lista.length - 1];
+      scheda("Quali sette hanno tenuto meglio contro di loro?", `Meglio: <b>${nomiFormazione(best, true)}</b> (${nf0(best.gf)}-${nf0(best.ga)} in ${nf0(best.minuti)}')${worst.saldo < 0 ? `. Peggio: ${nomiFormazione(worst, true)} (${nf0(worst.gf)}-${nf0(worst.ga)} in ${nf0(worst.minuti)}')` : ""}.`, htmlFormazioniSaldo(lista));
+    }
+  } else if(andata && andata.SoloEssenziali){
+    scheda("Com'è andata all'andata?", `La partita del ${esc(dataCorta(andata.Data))} è registrata senza video: ci sono solo risultato, gol e cambi.`, "");
+  }
+
+  // 5. loro: sono cambiati?
+  if(sq && sq.gare.length){
+    const iAnd = sq.gare.findIndex(g => eNostra(g.avv, av.d));
+    const prima = iAnd >= 0 ? sq.gare.slice(0, iAnd) : [], dopo = iAnd >= 0 ? sq.gare.slice(iAnd + 1) : [];
+    const ppg = l => l.length ? l.reduce((t, g) => t + g.pt, 0) / l.length : null;
+    const gfm = l => l.length ? l.reduce((t, g) => t + g.f, 0) / l.length : null, gsm = l => l.length ? l.reduce((t, g) => t + g.a, 0) / l.length : null;
+    let risp;
+    if(iAnd < 0) risp = `Non li abbiamo ancora affrontati: ${nf(ppg(sq.gare), 1)} punti a partita, ${nf(gfm(sq.gare), 1)} gol fatti e ${nf(gsm(sq.gare), 1)} subiti di media.`;
+    else if(!dopo.length) risp = "Dopo l'andata non hanno ancora giocato.";
+    else {
+      const p1 = ppg(prima.concat([sq.gare[iAnd]])), p2 = ppg(dopo);
+      risp = `Dopo l'andata: <b>${nf(p2, 1)} punti a partita</b> (prima ${nf(p1, 1)}) → ${p2 - p1 >= 0.5 ? "<b>sono cresciuti</b>" : p1 - p2 >= 0.5 ? "<b>sono calati</b>" : "rendimento simile"}; segnano ${nf(gfm(dopo), 1)} gol a partita (prima ${nf(gfm(prima.concat([sq.gare[iAnd]])), 1)}) e ne subiscono ${nf(gsm(dopo), 1)}.`;
+    }
+    scheda(iAnd < 0 ? `Come sta andando ${esc(nomeBreveCamp(sq.nome))}?` : `${esc(nomeBreveCamp(sq.nome))} è cambiata dall'andata?`, risp, `<div class="grafico-wrap" style="height:240px"><canvas id="gr-prep-loro"></canvas></div>
+      <div class="pp-legenda"><span><i style="background:var(--c3)"></i>hanno vinto</span><span><i style="background:var(--faint)"></i>pareggio</span><span><i style="background:var(--c4)"></i>hanno perso</span><span><i class="pp-noi"></i>contro di noi</span></div>`, true);
+    grafici.push(() => {
+      const g = sq.gare, col = x => x.pt === 3 ? colore("c3") : x.pt === 1 ? colore("faint") : colore("c4");
+      creaGrafico("gr-prep-loro", {type: "bar", data: {labels: g.map(x => `G${x.giornata || "?"}`), datasets: [{label: "Scarto reti", data: g.map(x => (x.f - x.a) || 0.15 * (x.pt === 1 ? 1 : 0)),
+        backgroundColor: g.map(col), borderColor: g.map(x => eNostra(x.avv, av.d) ? colore("text") : "transparent"), borderWidth: g.map(x => eNostra(x.avv, av.d) ? 3 : 0), borderRadius: 4}]},
+        options: baseOpzioni({plugins: {legend: {display: false}, tooltip: {callbacks: {title: c => { const x = g[c[0].dataIndex]; return `Giornata ${x.giornata || "?"} · ${x.lato === "casa" ? "in casa" : "fuori"} vs ${nomeBreveCamp(x.avv)}`; },
+          label: c => { const x = g[c.dataIndex]; return `${x.f}-${x.a} (${x.pt === 3 ? "vinta" : x.pt === 1 ? "pari" : "persa"})`; }}}},
+          scales: {x: {ticks: {color: colore("muted")}, grid: {display: false}}, y: {ticks: {color: colore("muted"), stepSize: 1}, grid: {color: colore("grid")}, title: {display: true, text: "scarto reti (loro)", color: colore("muted")}}}})});
+    });
+  }
+
+  // 6. noi: il punto debole dell'andata c'è ancora?
+  if(andata && !andata.SoloEssenziali){
+    const recenti = (stato.ds.partite || []).filter(p => p.Match_ID !== andata.Match_ID && !p.SoloEssenziali).sort((a, b) => (b.Data || 0) - (a.Data || 0)).slice(0, 3);
+    const mA = metrichePrepara([andata]), mO = recenti.length ? metrichePrepara(recenti) : null;
+    if(mA && mO){
+      const db = htmlDumbbell(mA, mO);
+      const peggio = db.righe.filter(r => r.stato === "peggio"), meglio = db.righe.filter(r => r.stato === "meglio");
+      scheda("I nostri punti deboli dell'andata ci sono ancora?", `Rispetto all'andata, ${recenti.length === 1 ? "nell'ultima partita" : `nelle ultime ${nf0(recenti.length)} partite`}: <b class="pp-t-verde">${nf0(meglio.length)} migliorati</b>, <b class="pp-t-rosso">${nf0(peggio.length)} peggiorati</b>${peggio.length ? ` — da sistemare: ${peggio.map(r => r.a.et.toLowerCase()).join(", ")}` : ""}.`,
+        db.html, true);
+    }
+  }
+  if(!andata) schede.unshift(`<div class="avviso"><span class="ic" aria-hidden="true">i</span><span>Con ${esc(nomeBreveCamp(prepara.scelta || ""))} non c'è ancora una nostra partita registrata: qui sotto c'è quello che dicono i loro risultati.</span></div>`);
+  cont.innerHTML = testa + `<div class="pp-griglia">${schede.join("")}</div>
+    <p class="nota-piccola">Usa sempre tutta la stagione, non il filtro del periodo. Ogni scheda ha in alto la domanda e sotto la risposta; il grafico mostra il perché. Verde = buono per noi, rosso = da sistemare.</p>`;
+  grafici.forEach(fn => { try{ fn(); }catch(e){ console.warn("prepara", e); } });
+  const sel = document.getElementById("prep-sel");
+  if(sel) sel.addEventListener("change", () => { prepara.scelta = sel.value; renderPrepara(prepara.ultimoF); });
+}
+
+/* ---- 1.64.0: catene di passaggi più frequenti (passing network, area Transizioni) ----
+   Andrea (03/12/2026): «un nuovo elenco con la barra (come per i third pass) che identifichi la passing network,
+   selezionando le network più volte rilevate nei dati, confrontando la consequenzialità di eventi, esempio Scalisi
+   passaggio, Giorgio passaggio, Anzini passaggio … le prime 3». SevenLab scrive chi passa, non chi riceve: se due
+   passaggi riusciti della nostra squadra si seguono (stesso tempo, meno di 15" fra l'uno e l'altro, nulla in mezzo
+   che interrompa il possesso), il secondo l'ha fatto chi ha ricevuto il primo. Una catena si interrompe con un
+   evento avversario, un errore, un tiro, un recupero (nuovo possesso), un cambio, un calcio piazzato o una pausa;
+   i dribbling riusciti non la interrompono. Si contano tutte le terne di passatori consecutivi (A → B → C). */
+const CATENE_PAUSA_SEC = 15;
+function catenePassaggiSessione(s){
+  if(!s || s.SoloEssenziali) return null;
+  const norm = normalizzaEventiSevenLab({eventi: s.Eventi, riepilogoTempi: s.RiepilogoTempi});
+  if(norm.formato !== "nuovo" || !norm.eventi.length) return null;
+  const ev = norm.eventi.slice().sort((a, b) => (a.secondoAssoluto - b.secondoAssoluto) || (a.idxOriginale - b.idxOriginale));
+  const f = (e, k) => e.raw[k] === "1" || e.raw[k] === 1;
+  const nostra = e => String(e.raw.Team || "").trim().toUpperCase() === "A";
+  const nome = e => String(e.raw.Giocatore || "").trim();
+  const catene = [];
+  let cur = null;
+  const chiudi = esito => { if(cur && cur.nomi.length >= 3) catene.push({nomi: cur.nomi, esito}); cur = null; };
+  ev.forEach(e => {
+    if(f(e, "Assist")) return;                                       // stessa giocata del passaggio
+    if(cur && (e.periodo !== cur.periodo || e.secondoAssoluto - cur.t > CATENE_PAUSA_SEC)) chiudi(null);
+    if(!nostra(e)){ chiudi(null); return; }
+    if(f(e, "Gol") || f(e, "Tiro") || f(e, "Tiro in porta")){ chiudi(f(e, "Gol") ? "gol" : "tiro"); return; }
+    if(f(e, "Passaggio corretto")){
+      const n = nome(e); if(!n) return;
+      if(!cur) cur = {nomi: [], periodo: e.periodo, t: e.secondoAssoluto};
+      if(cur.nomi[cur.nomi.length - 1] !== n) cur.nomi.push(n);         // due righe dello stesso giocatore = un passaggio
+      cur.t = e.secondoAssoluto;
+      return;
+    }
+    if(f(e, "Dribbling riuscito")){ if(cur) cur.t = e.secondoAssoluto; return; }
+    chiudi(null);                                                     // errori, recuperi, cambi, piazzati, segnali di tempo
+  });
+  chiudi(null);
+  return catene;
+}
+function analizzaCatene(partite){
+  const terne = new Map();
+  let partiteAnalizzate = 0, catene = 0;
+  (partite || []).forEach(s => {
+    const c = catenePassaggiSessione(s);
+    if(!c) return;
+    partiteAnalizzate++;
+    c.forEach(x => {
+      catene++;
+      const viste = new Set();
+      for(let i = 0; i + 3 <= x.nomi.length; i++){
+        const k = x.nomi.slice(i, i + 3).join("\u0001");
+        if(!terne.has(k)) terne.set(k, {nomi: x.nomi.slice(i, i + 3), volte: 0, tiro: 0, partite: new Set()});
+        const t = terne.get(k); t.volte++; t.partite.add(s.Match_ID);
+        if(x.esito && !viste.has(k) && i + 3 === x.nomi.length) t.tiro++;   // la catena è finita in tiro subito dopo questa terna
+        viste.add(k);
+      }
+    });
+  });
+  const lista = [...terne.values()].sort((a, b) => (b.volte - a.volte) || (b.tiro - a.tiro));
+  return {partiteAnalizzate, catene, terne: lista};
+}
+function renderCatene(f){
+  const cont = document.getElementById("contenuto-catene");
+  if(!cont) return;
+  const a = analizzaCatene(f.partite);
+  if(!a.partiteAnalizzate){ cont.innerHTML = `<div class="vuoto">Serve la timeline degli eventi: nessuna partita del periodo ce l'ha.</div>`; return; }
+  const top = a.terne.slice(0, 3);
+  if(!top.length){ cont.innerHTML = `<div class="vuoto">Nel periodo non ci sono catene di almeno tre passaggi riusciti di fila.</div>`; return; }
+  const max = top[0].volte;
+  const primo = top[0];
+  cont.innerHTML = `<div class="card cat-card">
+      <div class="grafico-titolo">Quali giri palla ripetiamo di più?</div>
+      <div class="pp-risposta">Il più frequente: <b>${primo.nomi.map(n => esc(cognome(n))).join(" → ")}</b>, ${nf0(primo.volte)} ${primo.volte === 1 ? "volta" : "volte"} in ${nf0(primo.partite.size)} ${primo.partite.size === 1 ? "partita" : "partite"}${primo.tiro ? `, <b>${nf0(primo.tiro)} ${primo.tiro === 1 ? "finita" : "finite"} subito in un tiro</b>` : ""}.</div>
+      <ol class="cat-lista">${top.map((t, i) => `<li><span class="az-pos">${i + 1}</span>
+        <div class="cat-corpo"><div class="cat-nomi">${t.nomi.map(n => `<span class="cat-nodo">${esc(cognome(n))}</span>`).join('<span class="cat-freccia" aria-hidden="true">→</span>')}</div>
+          <span class="cat-barra"><i style="width:${(t.volte / max * 100).toFixed(1)}%"></i>${t.tiro ? `<i class="cat-tiro" style="width:${(t.tiro / max * 100).toFixed(1)}%"></i>` : ""}</span></div>
+        <span class="cat-val"><b>${nf0(t.volte)}</b><small>${t.tiro ? `${nf0(t.tiro)} in tiro` : "volte"}</small></span></li>`).join("")}</ol>
+      <div class="pp-legenda"><span><i style="background:var(--c1)"></i>quante volte è capitata</span><span><i style="background:var(--success)"></i>di cui finita subito in un tiro</span></div>
+    </div>
+    <p class="nota-piccola">Su ${nf0(a.catene)} catene di almeno tre passaggi riusciti di fila in ${nf0(a.partiteAnalizzate)} ${a.partiteAnalizzate === 1 ? "partita" : "partite"}. SevenLab non scrive chi riceve: se due nostri passaggi riusciti si seguono entro 15" senza nulla in mezzo, il secondo l'ha fatto chi ha ricevuto il primo. Una catena si chiude con un errore, un evento avversario, un tiro, un recupero, un cambio o una pausa.</p>`;
 }
 
 /* ---- sincronizzazione ---- */
@@ -7306,8 +7700,13 @@ function renderGiocatore(f){
     } : null;
     rigaConfronto.Ruolo = mio.Ruolo;
   }
-  const datiRadar = datiRadarGiocatore(mio, rigaConfronto, aggTutti, statPortiereDi)
-    .filter(d => d.chiave !== "perse" || stato.ds.haPallePerse); // vedi haPallePerse in assemblaDataset
+  // 1.63.0: per i giocatori di movimento il radar è sugli otto fondamentali, con punteggio assoluto (vedi radar.js);
+  // il portiere tiene i suoi assi
+  const radarFond = !ruoloPortiere(mio.Ruolo);
+  const datiRadar = radarFond
+    ? datiRadarFondamentali(righe, haPariRuolo ? righeStessoRuolo : f.giocatori.filter(g => g.Giocatore !== nome && !ruoloPortiere(g.Ruolo) && !nomeOspite(g.Giocatore)), f.partite)
+    : datiRadarGiocatore(mio, rigaConfronto, aggTutti, statPortiereDi)
+      .filter(d => d.chiave !== "perse" || stato.ds.haPallePerse); // vedi haPallePerse in assemblaDataset
   const statMioPortiere = statPortiereDi(mio);
   const haAssiInvertiti = datiRadar.some(d => d.invertito);
   const haAssiVolume = datiRadar.some(d => d.volume);
@@ -7335,7 +7734,7 @@ function renderGiocatore(f){
     </div>
     <div class="griglia g-2">
       <div class="card card-radar"><div class="grafico-titolo">Profilo ${ruoloPortiere(mio.Ruolo)?"da portiere":"da giocatore di movimento"} di ${esc(nome)} vs ${haPariRuolo?`pari ruolo (${esc(mio.Ruolo)})`:"resto della rosa"}</div>
-        <div class="grafico-sub">Assi scelti in base al ruolo. Il raggio è un punteggio relativo: <strong>100 = miglior valore della rosa</strong> nel periodo su quell'asse, così conteggi e percentuali stanno sullo stesso grafico. I numeri veri sono nella tabella qui sotto.${haPariRuolo?` Confronto con ${nf0(numPariRuolo)} altro/i giocatore/i nello stesso ruolo.`:" Nessun altro giocatore nello stesso ruolo nel periodo: confronto con la media del resto della rosa (valore indicativo, non un benchmark di ruolo)."}</div>
+        <div class="grafico-sub">${radarFond ? "Gli otto fondamentali, con un punteggio da 0 a 100 (100 = il massimo possibile)." : "Assi del portiere. Il raggio è un punteggio relativo: <strong>100 = miglior valore della rosa</strong> nel periodo su quell'asse, così conteggi e percentuali stanno sullo stesso grafico."} I numeri veri sono nella tabella qui sotto.${haPariRuolo?` Confronto con ${nf0(numPariRuolo)} altro/i giocatore/i nello stesso ruolo.`:" Nessun altro giocatore nello stesso ruolo nel periodo: confronto con la media del resto della rosa (valore indicativo, non un benchmark di ruolo)."}</div>
         <div class="radar-affianco">
         <div class="grafico-wrap alto"><canvas id="gr-radar"></canvas></div>
         <div class="tabella-radar">
@@ -7343,14 +7742,15 @@ function renderGiocatore(f){
             <caption class="solo-sr">Valori reali degli assi del radar: giocatore e gruppo di confronto</caption>
             <thead><tr><th scope="col">Indicatore</th><th scope="col">${esc(nome)}</th><th scope="col">${esc(haPariRuolo?"Media pari ruolo":"Media rosa")}</th></tr></thead>
             <tbody>${datiRadar.map(d => `<tr>
-              <td>${esc(d.etichetta)}</td>
-              <td class="num forte">${esc(d.testo)}</td>
-              <td class="num">${esc(d.testoConfronto)}</td>
+              <td${d.negativo ? ' style="color:var(--danger); font-weight:700"' : ""}>${esc(d.etichetta)}</td>
+              <td class="num forte${esitoRadar(d, true)}">${esc(d.testo)}${d.dett ? `<small class="radar-dett">${esc(d.dett)}</small>` : ""}</td>
+              <td class="num${esitoRadar(d, false)}">${esc(d.testoConfronto)}${d.dettConfronto ? `<small class="radar-dett">${esc(d.dettConfronto)}</small>` : ""}</td>
             </tr>`).join("")}</tbody>
           </table>
         </div>
         </div>
         <p class="nota-piccola">${[
+          radarFond ? NOTA_RADAR_FOND : "",
           haAssiInvertiti ? "Gli assi con <strong>↓</strong> sono quelli in cui meno è meglio: sul grafico il punteggio è già ribaltato (area più grande = meno palle perse/errori), mentre in tabella resta il numero vero." : "",
           haAssiVolume ? "«Tiri subiti» è un dato di volume (quanto lavoro ha avuto il portiere), non un merito: va letto insieme a «Parate %»." : "",
           (statMioPortiere && statMioPortiere.stimato) ? "Per le partite i cui file non hanno la sezione «STATISTICHE PORTIERI GAME», tiri e gol subiti sono <strong>stimati</strong> come le sue parate più i gol incassati dalla squadra in quella gara; dove la sezione c'è si usa il dato rilevato." : ""
@@ -7368,7 +7768,7 @@ function renderGiocatore(f){
 
   creaGrafico("gr-radar", {
     type:"radar",
-    data:{labels:datiRadar.map(d=>d.etichetta), datasets:[
+    data:{labels:datiRadar.map(d=>d.breve || d.etichetta), datasets:[
       {label:nome, data:datiRadar.map(d=>d.punteggio), borderColor:colore("c1"),
        backgroundColor:colore("c1")+"33", pointBackgroundColor:colore("c1"), borderWidth:2.4},
       {label:etichettaConfronto, data:datiRadar.map(d=>d.punteggioConfronto), borderColor:colore("c2"),
@@ -7386,7 +7786,7 @@ function renderGiocatore(f){
       scales:{r:{
         min:0, max:100, ticks:{stepSize:25, color:colore("faint"), font:{size:10}, backdropColor:"transparent", callback:v=>v},
         grid:{color:colore("grid")}, angleLines:{color:colore("grid")},
-        pointLabels:{color:colore("muted"), font:{size:10.5}, padding:6}
+        pointLabels:{color:c => (datiRadar[c.index] && datiRadar[c.index].negativo) ? colore("danger") : colore("muted"), font:c => ({size:10.5, weight: (datiRadar[c.index] && datiRadar[c.index].negativo) ? "700" : "400"}), padding:6}
       }}
     })
   });
@@ -7490,6 +7890,7 @@ function classeMiglior(riga, va, vb, perA, classe="conf-migliore"){
   const bVince = riga.meglio === "alto" ? vb > va : vb < va;
   if(perA && aVince) return ` class="${classe}"`;
   if(!perA && bVince) return ` class="${classe}"`;
+  if(perA ? bVince : aVince) return ` class="conf-peggiore"`;   // 1.63.1: chi perde si attenua
   return "";
 }
 
@@ -7554,12 +7955,15 @@ function renderConfrontoGenerico(f, cfg){
   const stessoRuolo = a.Ruolo === b.Ruolo;
 
   const righe = righeConfrontoPer(cfg.unitaPl, a, b);
+  // 1.63.0: radar sugli otto fondamentali, punteggio assoluto 0-100 (tiro verso la porta solo per le partite)
+  const radarCf = datiRadarFondamentali(sorgente.filter(g => g.Giocatore === a.Giocatore), sorgente.filter(g => g.Giocatore === b.Giocatore), cfg.unitaPl === "Partite" ? f.partite : null);
 
   cont.innerHTML = `
     <div class="griglia g-2">
       <div class="card"><div class="grafico-titolo">${esc(a.Giocatore)} vs ${esc(b.Giocatore)}</div>
-        <div class="grafico-sub">${stessoRuolo ? "Stesso ruolo: " : "Ruoli diversi: "}confronto diretto sulle percentuali del periodo, sulle ${esc(cfg.contesto)}. Più l'area è esterna, meglio è.</div>
-        <div class="grafico-wrap alto"><canvas id="${cfg.idRadar}"></canvas></div></div>
+        <div class="grafico-sub">${stessoRuolo ? "Stesso ruolo: " : "Ruoli diversi: "}confronto sugli otto fondamentali, sulle ${esc(cfg.contesto)}, con un punteggio da 0 a 100 (100 = il massimo possibile). Più l'area è esterna, meglio è, tranne le <strong style="color:var(--danger)">palle perse</strong>: lì più lungo vuol dire più palloni persi.</div>
+        <div class="grafico-wrap alto"><canvas id="${cfg.idRadar}"></canvas></div>
+        <p class="nota-piccola">${NOTA_RADAR_FOND}</p></div>
       <div class="card" style="padding:0; overflow:hidden">
         <div class="conf-testata">
           <div><span class="nome">${esc(a.Giocatore)}</span> <span class="ruolo-badge">${esc(a.Ruolo)}</span></div>
@@ -7584,16 +7988,22 @@ function renderConfrontoGenerico(f, cfg){
 
   creaGrafico(cfg.idRadar, {
     type:"radar",
-    data:{labels:metriche.map(m=>m[0]), datasets:[
-      {label:a.Giocatore, data:metriche.map(m=>m[1]===null?0:m[1]), borderColor:colore("c1"),
+    data:{labels:radarCf.map(d=>d.breve || d.etichetta), datasets:[
+      {label:a.Giocatore, data:radarCf.map(d=>d.punteggio), borderColor:colore("c1"),
        backgroundColor:colore("c1")+"33", pointBackgroundColor:colore("c1"), borderWidth:2.4},
-      {label:b.Giocatore, data:metriche.map(m=>m[2]===null?0:m[2]), borderColor:colore("c2"),
+      {label:b.Giocatore, data:radarCf.map(d=>d.punteggioConfronto), borderColor:colore("c2"),
        backgroundColor:colore("c2")+"33", pointBackgroundColor:colore("c2"), borderWidth:2.4}
     ]},
-    options:baseOpzioni({scales:{r:{
-      min:0, max:100, ticks:{stepSize:25, color:colore("faint"), font:{size:10}, backdropColor:"transparent", callback:v=>v+"%"},
+    options:baseOpzioni({
+      plugins:{tooltip:{callbacks:{label:(ctx)=>{
+        const d = radarCf[ctx.dataIndex]; if(!d) return "";
+        const dd = ctx.datasetIndex === 0 ? d.dett : d.dettConfronto;
+        return `${ctx.dataset.label}: ${ctx.datasetIndex === 0 ? d.testo : d.testoConfronto}${dd ? " · " + dd : ""} (punteggio ${nf0(ctx.parsed.r)}/100)`;
+      }}}},
+      scales:{r:{
+      min:0, max:100, ticks:{stepSize:25, color:colore("faint"), font:{size:10}, backdropColor:"transparent", callback:v=>v},
       grid:{color:colore("grid")}, angleLines:{color:colore("grid")},
-      pointLabels:{color:colore("muted"), font:{size:10.5}}
+      pointLabels:{color:c => (radarCf[c.index] && radarCf[c.index].negativo) ? colore("danger") : colore("muted"), font:c => ({size:10.5, weight: (radarCf[c.index] && radarCf[c.index].negativo) ? "700" : "400"})}
     }}})
   });
 }
@@ -10410,6 +10820,8 @@ function render(){
   sicuro("renderMinutiTitolari", () => renderMinutiTitolari(f));
   sicuro("renderCasaFuori", () => renderCasaFuori(f));
   sicuro("renderCampionato", () => renderCampionato(f));
+  sicuro("renderPrepara", () => renderPrepara(f));
+  sicuro("renderCatene", () => renderCatene(f));
   sicuro("renderRiquadri", () => renderRiquadri(f)); // 1.53.0: Riepilogo e aree (dopo le sezioni: usa le loro tabelle)
   aggiornaSelettoriReport();
   adattaLarghezzeColonneSchermo(); // dopo che tutte le tabelle sono nel DOM: vedi la funzione per il perché
