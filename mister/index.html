@@ -275,7 +275,10 @@ tbody td{padding:9px 10px; text-align:right; border-bottom:1px solid color-mix(i
 tbody tr:hover td{background:var(--primary-soft)}
 tbody tr:hover td:first-child{background:var(--primary-soft)}
 .ruolo{font-size:11.5px; color:var(--muted); font-weight:500; display:block}
-td.conf-migliore{font-weight:800; color:var(--primary); background:var(--primary-soft)}
+td.conf-migliore{font-weight:800; color:var(--text); background:color-mix(in srgb, var(--success) 20%, transparent); box-shadow:inset 3px 0 0 var(--success)}
+td.conf-migliore::before{content:"▲ "; color:var(--success); font-size:.8em}
+td.conf-peggiore{color:var(--muted); font-weight:400 !important}
+td.conf-peggiore .radar-dett{opacity:.8}
 .conf-testata{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--border)}
 .conf-testata .nome{font-weight:800; font-size:15px}
 .conf-testata .ruolo-badge{font-size:11.5px; color:var(--muted); font-weight:600}
@@ -808,8 +811,9 @@ details.file-dettagli[open] > summary::after{content:"Nascondi"}
   table.tab-schede tbody tr:hover td, table.tab-schede tbody tr:hover td:first-child{background:none}
   table.tab-schede tbody tr.riga-attenuata{opacity:.65}
   table.tab-schede tbody tr.riga-attenuata td{opacity:1}
-  table.tab-schede td.conf-migliore{background:none; color:var(--primary)}
-  table.tab-schede td.conf-migliore::after{content:"migliore"; font-size:10.5px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.05em}
+  table.tab-schede td.conf-migliore{color:var(--text); border-radius:6px}
+  table.tab-schede td.conf-migliore::before{content:none}
+  table.tab-schede td.conf-migliore::after{content:"▲ migliore"; font-size:10.5px; font-weight:800; color:var(--success); text-transform:uppercase; letter-spacing:.05em}
   table.tab-schede tbody td:first-child.conf-migliore::after{content:none}
 
   /* schede lunghe (classifica): valori principali in vista, gli altri toccando la scheda */
@@ -1094,6 +1098,70 @@ td span.giu, .cf-tab span.giu{color:var(--danger); font-weight:800}
 .fd-lista li.fd-scelto{background:var(--primary-soft); border-radius:8px; padding:3px 4px; margin:-3px -4px}
 .fd-podio{font-weight:800; color:var(--success)}
 
+.radar-dett{display:block; font-size:11.5px; font-weight:500; color:var(--muted)}
+/* ---------- prepara la partita (1.64.0) ---------- */
+.pp-toolbar{display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px 24px; margin-bottom:14px}
+.pp-andata{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:14px}
+.pp-ris{font-weight:800; font-variant-numeric:tabular-nums; padding:3px 10px; border-radius:99px; color:#fff}
+.pp-ris-v{background:var(--success)} .pp-ris-p{background:var(--danger)} .pp-ris-x{background:var(--muted)}
+.pp-griglia{display:grid; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); gap:16px}
+.pp-largo{grid-column:1 / -1}
+.pp-card .grafico-titolo{font-size:17px}
+.pp-risposta{margin:4px 0 12px; font-size:14.5px; line-height:1.5; color:var(--text); max-width:70ch}
+.pp-verde{background:var(--success)} .pp-rosso{background:var(--danger)} .pp-grigio{background:var(--faint)}
+.pp-t-verde{color:var(--success)} .pp-t-rosso{color:var(--danger)} .pp-t-grigio{color:var(--muted)}
+.pp-legenda{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:12.5px; color:var(--muted)}
+.pp-legenda span{display:inline-flex; align-items:center; gap:6px}
+.pp-legenda i{display:inline-block; width:14px; height:10px; border-radius:3px}
+.pp-legenda i.pp-tondo{width:11px; height:11px; border-radius:50%}
+.pp-legenda i.pp-noi{background:transparent; border:2.5px solid var(--text); box-sizing:border-box}
+.pp-barra{display:flex; gap:2px; height:30px; border-radius:8px; overflow:hidden}
+.pp-barra span{display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:14px; min-width:28px}
+.pp-sotto{margin:14px 0 6px; font-size:13px; color:var(--muted)}
+.pp-campo{position:relative; display:grid; grid-template-columns:repeat(3, 1fr); grid-template-rows:repeat(3, 1fr); gap:3px; aspect-ratio:5 / 3;
+  background:color-mix(in srgb, var(--success) 10%, var(--surface)); border:2px solid var(--border); border-radius:8px; padding:3px}
+.pp-cella{display:flex; align-items:center; justify-content:center; border-radius:4px; background:color-mix(in srgb, var(--surface) 70%, transparent)}
+.pp-cella.piena{background:color-mix(in srgb, var(--danger) calc(25% + var(--forza) * 60%), var(--surface))}
+.pp-cella b{color:#fff; font-size:22px; font-weight:800; text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.pp-porta{position:absolute; top:38%; height:24%; width:6px; background:var(--text); border-radius:2px}
+.pp-porta-noi{left:-5px} .pp-porta-loro{right:-5px; opacity:.35}
+.pp-terzi{display:grid; grid-template-columns:repeat(3, 1fr); text-align:center; font-size:11.5px; color:var(--muted); margin-top:4px}
+.pp-chi{margin-top:10px; font-size:13px}
+.pp-form{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+.pp-form-nomi{font-size:13px; font-weight:600}
+.pp-form-riga{display:grid; grid-template-columns:minmax(0, 1fr) 3em auto; gap:10px; align-items:center; margin-top:4px}
+.pp-asse{position:relative; height:16px; background:var(--grid); border-radius:4px}
+.pp-asse::after{content:""; position:absolute; left:50%; top:-3px; bottom:-3px; width:2px; background:var(--muted)}
+.pp-asse i{position:absolute; top:0; bottom:0; border-radius:4px}
+.pp-form-val{font-weight:800; font-size:16px; text-align:right; font-variant-numeric:tabular-nums}
+.pp-form-min{font-size:12px; color:var(--muted); white-space:nowrap}
+.pp-db{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px}
+.pp-db-testa{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:14px}
+.pp-db-val{font-variant-numeric:tabular-nums}
+.pp-db-esito{font-size:12px; font-weight:800; margin-left:6px}
+.pp-db-pista{position:relative; height:22px; margin-top:4px; background:linear-gradient(var(--grid), var(--grid)) center / 100% 2px no-repeat}
+.pp-db-linea{position:absolute; top:9px; height:4px; border-radius:2px}
+.pp-db-prima, .pp-db-dopo{position:absolute; top:4px; width:14px; height:14px; border-radius:50%; transform:translateX(-50%); box-sizing:border-box}
+.pp-db-prima{background:var(--surface); border:2.5px solid var(--muted)}
+.pp-db-dopo{border:2px solid var(--surface); box-shadow:0 0 0 1px var(--border)}
+.pp-db-uguale{opacity:.75}
+.pp-legenda i.pp-db-l-prima{width:11px; height:11px; border-radius:50%; border:2.5px solid var(--muted); background:var(--surface); box-sizing:border-box}
+@media (max-width:640px){ .pp-griglia{grid-template-columns:1fr} .pp-card .grafico-titolo{font-size:16px} }
+
+/* ---------- catene di passaggi (1.64.0) ---------- */
+.cat-lista{list-style:none; margin:10px 0 0; padding:0; display:flex; flex-direction:column; gap:14px}
+.cat-lista li{display:grid; grid-template-columns:22px minmax(0,1fr) auto; gap:10px; align-items:center}
+.cat-lista li:first-child .az-pos{background:var(--primary); color:#fff}
+.cat-nomi{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:14px}
+.cat-nodo{font-weight:700; background:var(--primary-soft); color:var(--text); padding:2px 8px; border-radius:99px}
+.cat-freccia{color:var(--muted); font-weight:700}
+.cat-barra{position:relative; display:block; height:10px; margin-top:6px; background:var(--grid); border-radius:5px; overflow:hidden}
+.cat-barra i{position:absolute; left:0; top:0; bottom:0; background:var(--c1); border-radius:5px}
+.cat-barra i.cat-tiro{background:var(--success)}
+.cat-val{display:flex; flex-direction:column; align-items:flex-end; line-height:1.1}
+.cat-val b{font-size:20px; font-variant-numeric:tabular-nums}
+.cat-val small{font-size:11.5px; color:var(--muted)}
+
 </style>
 <style>
 /* ---------- Portale Mister: solo telefono, una colonna ---------- */
@@ -1326,6 +1394,18 @@ html[data-tema="scuro"] .p-tabellone{background:#0C4E54}
       <div class="p-sez-testa"><h2>Minuti di titolari e subentrati</h2><p>Quanto giocano i titolari e quanto i subentrati: media, minimo e massimo.</p></div>
       <div class="p-contenuto"><div id="sez-minuti-box" class="p-orig">
       <div id="contenuto-minuti-box"></div>
+      </div></div>
+    </section>
+    <section id="p-sez-catene" class="p-sez nascosto" data-tipo="partite">
+      <div class="p-sez-testa"><h2>Giri palla più frequenti</h2><p>Le catene di tre passaggi che ripetiamo di più.</p></div>
+      <div class="p-contenuto"><div id="sez-catene" class="p-orig">
+      <div id="contenuto-catene"></div>
+      </div></div>
+    </section>
+    <section id="p-sez-prepara" class="p-sez nascosto" data-tipo="partite">
+      <div class="p-sez-testa"><h2>Prepara la partita</h2><p>L'andata contro la prossima avversaria: cosa ci ha insegnato e cosa è cambiato.</p></div>
+      <div class="p-contenuto"><div id="sez-prepara" class="p-orig">
+      <div id="contenuto-prepara"></div>
       </div></div>
     </section>
     <section id="p-sez-casafuori" class="p-sez nascosto" data-tipo="partite">
